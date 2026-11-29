@@ -8,6 +8,10 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-29
+
+詳細內容與遷移步驟：[docs/zh-TW/changelogs/0.5.0.md](docs/zh-TW/changelogs/0.5.0.md)
+
 - `ChatStrings` 新增簡體中文與日文：`ChatStrings.ForCulture` 對 `zh-Hans` 文化特性（`zh-CN`、`zh-SG`）回傳簡體中文，對 `ja` 文化特性回傳日文，兩個 view 在這些文化特性下建立時也會顯示對應的語言。這些文化特性原本拿到的是英文。
 
 ## [0.4.0] - 2026-11-28
@@ -85,7 +89,8 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 - 輸入框按 Enter 送出，輸入法確認組字的 Enter 不會送出。
 - 內建英文與繁體中文字串，主題支援 Fluent 與 Semi 的淺色、深色。
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/polhem-dev/polhem-chat/compare/v0.2.0...v0.2.1

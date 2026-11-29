@@ -9,6 +9,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-29
+
+Details and migration steps: [docs/en/changelogs/0.5.0.md](docs/en/changelogs/0.5.0.md)
+
 - `ChatStrings` ships Simplified Chinese and Japanese: `ChatStrings.ForCulture` returns Simplified Chinese for the `zh-Hans` cultures (`zh-CN`, `zh-SG`) and Japanese for the `ja` cultures, and both views show them when they are created in one of those cultures. Those cultures got the English texts before.
 
 ## [0.4.0] - 2026-11-28
@@ -86,7 +90,8 @@ Details: [docs/en/changelogs/0.1.0.md](docs/en/changelogs/0.1.0.md)
 - The prompt box sends on Enter and ignores the Enter that confirms an input method's composition.
 - English and Traditional Chinese texts, and a theme for Fluent and Semi, light and dark.
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/polhem-dev/polhem-chat/compare/v0.2.0...v0.2.1
