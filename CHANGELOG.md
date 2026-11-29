@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- `ChatStrings` ships Simplified Chinese: `ChatStrings.ForCulture` returns it for the `zh-Hans` cultures (`zh-CN`, `zh-SG`), and both views show it when they are created in one of them. Those cultures got the English texts before.
+
 ## [0.4.0] - 2026-11-28
 
 Details and migration steps: [docs/en/changelogs/0.4.0.md](docs/en/changelogs/0.4.0.md)
