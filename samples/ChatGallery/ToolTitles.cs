@@ -3,14 +3,19 @@ using Microsoft.Extensions.AI;
 
 namespace ChatGallery;
 
-/// <summary>The titles of the tool cards, and the two languages the gallery offers.</summary>
+/// <summary>The titles of the tool cards, and the languages the gallery offers.</summary>
 public static class ToolTitles
 {
     public const string CurrentTimeTool = "get_current_time";
 
     public static CultureInfo English { get; } = CultureInfo.GetCultureInfo("en");
 
-    public static CultureInfo Chinese { get; } = CultureInfo.GetCultureInfo("zh-Hant");
+    public static CultureInfo TraditionalChinese { get; } = CultureInfo.GetCultureInfo("zh-Hant");
+
+    public static CultureInfo SimplifiedChinese { get; } = CultureInfo.GetCultureInfo("zh-Hans");
+
+    /// <summary>Gets the languages in the order of the gallery's language box.</summary>
+    public static IReadOnlyList<CultureInfo> Languages { get; } = [English, TraditionalChinese, SimplifiedChinese];
 
     /// <summary>The title of a tool card, which the application provides instead of the tool's name.</summary>
     public static string? Describe(FunctionCallContent call) => call.Name switch
@@ -21,16 +26,19 @@ public static class ToolTitles
         _ => null,
     };
 
-    /// <summary>Whether the chat view has texts for the culture: those of the <c>zh-Hant</c> family.</summary>
-    public static bool IsTraditionalChinese(CultureInfo culture)
+    /// <summary>
+    /// Returns the gallery language a culture belongs to: Traditional Chinese for the <c>zh-Hant</c> family, Simplified
+    /// Chinese for the <c>zh-Hans</c> family, and English otherwise.
+    /// </summary>
+    public static CultureInfo LanguageOf(CultureInfo culture)
     {
         for (var current = culture; !Equals(current, CultureInfo.InvariantCulture); current = current.Parent)
         {
-            if (current.Name.Equals(Chinese.Name, StringComparison.OrdinalIgnoreCase))
+            if (Languages.FirstOrDefault(language => current.Name.Equals(language.Name, StringComparison.OrdinalIgnoreCase)) is { } language)
             {
-                return true;
+                return language;
             }
         }
-        return false;
+        return English;
     }
 }

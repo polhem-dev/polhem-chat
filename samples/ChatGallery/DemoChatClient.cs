@@ -9,7 +9,7 @@ namespace ChatGallery;
 /// of entry without a key: reasoning, a tool call and its result, a Markdown reply streamed in small pieces, and the
 /// token counts. A prompt that mentions an error plays a failing tool and a lost connection; one that asks for a long
 /// reply streams slowly, to try stopping and scrolling; one that asks to delete something calls
-/// <see cref="DemoTools.DeleteNotesTool"/>, which needs the user's approval. A prompt in Chinese gets a reply in Chinese.
+/// <see cref="DemoTools.DeleteNotesTool"/>, which needs the user's approval. A prompt in Chinese gets a reply in Chinese, in the same script.
 /// </summary>
 public sealed class DemoChatClient : IChatClient
 {
@@ -30,9 +30,9 @@ public sealed class DemoChatClient : IChatClient
     {
         var list = messages.ToList();
         var prompt = list.LastOrDefault(message => message.Role == ChatRole.User && message.Text.Length > 0)?.Text ?? "";
-        var chinese = DemoReplies.IsChinese(prompt);
+        var language = DemoReplies.LanguageOf(prompt);
 
-        if (ShortReply(list, chinese) is { } shortReply)
+        if (ShortReply(list, language) is { } shortReply)
         {
             foreach (var chunk in Chunks(shortReply))
             {
@@ -46,7 +46,7 @@ public sealed class DemoChatClient : IChatClient
             await Task.Delay(s_chunkDelay * 10, cancellationToken);
             var deleteId = "call-" + Interlocked.Increment(ref _callCount).ToString(CultureInfo.InvariantCulture);
             yield return new ChatResponseUpdate(ChatRole.Assistant,
-                [new FunctionCallContent(deleteId, DemoTools.DeleteNotesTool, DemoTools.Arguments(chinese))]);
+                [new FunctionCallContent(deleteId, DemoTools.DeleteNotesTool, DemoTools.Arguments(language))]);
             yield break;
         }
 
@@ -75,7 +75,7 @@ public sealed class DemoChatClient : IChatClient
         yield return new ChatResponseUpdate(ChatRole.Tool, [result]);
 
         // Each reply opens with another line, so a regenerated reply shows it is new.
-        var opening = Openings(chinese)[Interlocked.Increment(ref _replyCount) % 3];
+        var opening = Openings(language)[Interlocked.Increment(ref _replyCount) % 3];
         var shown = 0;
         foreach (var chunk in Chunks(opening + "\n\n" + replies.Answer))
         {
@@ -108,12 +108,12 @@ public sealed class DemoChatClient : IChatClient
     /// The reply to the result of the delete call, which the client that runs tools sends back, or to a prompt with
     /// files, of which a scripted model can only say what arrived; <see langword="null"/> for any other request.
     /// </summary>
-    private static string? ShortReply(List<ChatMessage> messages, bool chinese)
+    private static string? ShortReply(List<ChatMessage> messages, DemoLanguage language)
     {
         if (messages.LastOrDefault() is { } last && last.Role == ChatRole.Tool
             && last.Contents.OfType<FunctionResultContent>().FirstOrDefault() is { } deleteResult)
         {
-            return DemoTools.After(deleteResult, chinese);
+            return DemoTools.After(deleteResult, language);
         }
         if (messages.LastOrDefault(message => message.Role == ChatRole.User) is not { } asked
             || asked.Contents.OfType<DataContent>().ToList() is not { Count: > 0 } files)
@@ -121,13 +121,21 @@ public sealed class DemoChatClient : IChatClient
             return null;
         }
         var lines = files.Select(file => $"- **{file.Name}**: {file.MediaType}, {file.Data.Length:N0} bytes");
-        return (chinese ? "收到 " + files.Count + " 個檔案：\n\n" : $"I received {files.Count} file(s):\n\n")
-            + string.Join("\n", lines);
+        var heading = language switch
+        {
+            DemoLanguage.TraditionalChinese => $"收到 {files.Count} 個檔案：",
+            DemoLanguage.SimplifiedChinese => $"收到 {files.Count} 个文件：",
+            _ => $"I received {files.Count} file(s):",
+        };
+        return heading + "\n\n" + string.Join("\n", lines);
     }
 
-    private static string[] Openings(bool chinese) => chinese
-        ? ["好的，來看看。", "沒問題，這是我的建議。", "我重新整理了一次。"]
-        : ["Sure, let's see.", "Here is what I suggest.", "Let me put it another way."];
+    private static string[] Openings(DemoLanguage language) => language switch
+    {
+        DemoLanguage.TraditionalChinese => ["好的，來看看。", "沒問題，這是我的建議。", "我重新整理了一次。"],
+        DemoLanguage.SimplifiedChinese => ["好的，来看看。", "没问题，这是我的建议。", "我重新整理了一次。"],
+        _ => ["Sure, let's see.", "Here is what I suggest.", "Let me put it another way."],
+    };
 
     private static IEnumerable<string> Chunks(string text)
     {

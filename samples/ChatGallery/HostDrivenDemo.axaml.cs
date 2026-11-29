@@ -20,7 +20,7 @@ public sealed partial class HostDrivenDemo : UserControl
         DataContext = session;
         InitializeComponent();
         var chat = Chat;
-        chat.Suggestions = ["Plan three days in Kyoto", "Delete my old notes", "規劃京都三日遊"];
+        chat.Suggestions = ["Plan three days in Kyoto", "Delete my old notes", "規劃京都三日遊", "规划京都三日游"];
         // The host's own loop has no tools that change anything, so it lets the user send the last prompt again.
         chat.AllowsRewind = true;
         chat.PromptSubmitted += (_, e) => _ = session.SendAsync(e.Text, e.IsEdit);

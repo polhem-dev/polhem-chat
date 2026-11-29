@@ -40,10 +40,10 @@ public sealed partial class GalleryView : UserControl
 
         var languageBox = LanguageBox;
         UseLanguage();
-        languageBox.SelectedIndex = Equals(session.Culture, ToolTitles.Chinese) ? 1 : 0;
+        languageBox.SelectedIndex = Math.Max(0, ToolTitles.Languages.ToList().IndexOf(session.Culture));
         languageBox.SelectionChanged += (_, _) =>
         {
-            session.Culture = languageBox.SelectedIndex == 1 ? ToolTitles.Chinese : ToolTitles.English;
+            session.Culture = ToolTitles.Languages[Math.Max(0, languageBox.SelectedIndex)];
             UseLanguage();
         };
 

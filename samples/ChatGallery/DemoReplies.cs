@@ -1,6 +1,6 @@
 namespace ChatGallery;
 
-/// <summary>The texts <see cref="DemoChatClient"/> plays, in English and in Chinese.</summary>
+/// <summary>The texts <see cref="DemoChatClient"/> plays, in English, Traditional Chinese and Simplified Chinese.</summary>
 public sealed record DemoReplies(
     string City,
     string Reasoning,
@@ -44,7 +44,7 @@ public sealed record DemoReplies(
         Read more on [the city's site](https://kyoto.travel/en/).
         """;
 
-    private const string ChineseAnswer = """
+    private const string TraditionalChineseAnswer = """
         這是**京都三日遊**的安排，天氣來自工具查到的預報。
 
         ## 天氣預報
@@ -77,6 +77,39 @@ public sealed record DemoReplies(
         更多資訊見[京都觀光網站](https://kyoto.travel/tw/)。
         """;
 
+    private const string SimplifiedChineseAnswer = """
+        这是**京都三日游**的安排，天气来自工具查到的预报。
+
+        ## 天气预报
+
+        | 日期 | 天气 | 高温／低温 |
+        |------|------|-----------|
+        | 周五 | 晴 | 18／9 °C |
+        | 周六 | 多云 | 16／10 °C |
+        | 周日 | 小雨 | 14／9 °C |
+
+        ## 行程
+
+        1. **周五**：一早去伏见稻荷大社，避开人潮，再到清水寺。
+        2. **周六**：岚山竹林与河岸步道。
+        3. **周日**：下雨，改逛博物馆，*京都国立博物馆*是不错的选择。
+
+        > 周日记得带把轻便的伞。
+
+        **住宿预算**：$3 \times 12{,}000 = 36{,}000$ 日元，每晚
+        $$\frac{36{,}000}{3} = 12{,}000$$
+
+        ![三日行程地图](https://example.com/kyoto-map.png)
+
+        同一份行程的数据格式，方便保存：
+
+        ```json
+        { "city": "京都", "days": ["伏见稻荷", "岚山", "博物馆"] }
+        ```
+
+        更多信息见[京都观光网站](https://kyoto.travel/cn/)。
+        """;
+
     private static readonly DemoReplies s_english = new(
         City: "Kyoto",
         Reasoning: "The user wants a short trip plan. I should check the weather first, then put the outdoor sights on the "
@@ -86,35 +119,74 @@ public sealed record DemoReplies(
         ConnectionLost: "The connection to the model was lost.",
         Answer: EnglishAnswer);
 
-    private static readonly DemoReplies s_chinese = new(
+    private static readonly DemoReplies s_traditionalChinese = new(
         City: "京都",
         Reasoning: "使用者想要一份簡短的行程。先查天氣，再把戶外景點排在晴天，博物館排在下雨那天。",
         ToolResult: "週五：晴，18/9 °C。週六：多雲，16/10 °C。週日：小雨，14/9 °C。",
         ToolError: "天氣服務沒有及時回應。",
         ConnectionLost: "與模型的連線中斷了。",
-        Answer: ChineseAnswer);
+        Answer: TraditionalChineseAnswer);
+
+    private static readonly DemoReplies s_simplifiedChinese = new(
+        City: "京都",
+        Reasoning: "用户想要一份简短的行程。先查天气，再把户外景点排在晴天，博物馆排在下雨那天。",
+        ToolResult: "周五：晴，18/9 °C。周六：多云，16/10 °C。周日：小雨，14/9 °C。",
+        ToolError: "天气服务没有及时响应。",
+        ConnectionLost: "与模型的连接中断了。",
+        Answer: SimplifiedChineseAnswer);
+
+    // NOTE: Common characters that only Simplified Chinese writes this way. A prompt with any of them is taken as
+    // Simplified Chinese, and any other Chinese prompt as Traditional. A scripted gallery needs no more than that.
+    private const string SimplifiedOnly =
+        "这们个来说时会为发东车门问题过还进对开关见长错误删规划游给写听让请谁读间应无与专业两从优传体儿军农决击则创别"
+        + "办务动区华单卖号吗员团园图场块声处备复头学实导将层岁师带帮广张强归当录总战户报换据数机条极标树样档梦欢气汇"
+        + "汉没温满点热爱现电画确离种称笔简红约级纪纸线练组细终经结绝统继续维编网联艺节药获虽装观视觉计认讨议记讲论设"
+        + "访证评识词译试话该语课调谈谢负责货质购费资轮软轻较边达运远连选铁银钱闭闻队阳阴际陆难项顺须顾预领风飞饭验鱼"
+        + "鸟龙岚";
 
     /// <summary>Returns the replies in the language of the prompt.</summary>
     public static DemoReplies For(string prompt)
     {
-        var replies = IsChinese(prompt) ? s_chinese : s_english;
+        var replies = LanguageOf(prompt) switch
+        {
+            DemoLanguage.TraditionalChinese => s_traditionalChinese,
+            DemoLanguage.SimplifiedChinese => s_simplifiedChinese,
+            _ => s_english,
+        };
         return AsksForLongReply(prompt)
             ? replies with { Answer = string.Join("\n\n---\n\n", Enumerable.Repeat(replies.Answer, 4)) }
             : replies;
     }
 
     /// <summary>Returns the question the host asks after a reply, in the language of the prompt.</summary>
-    public static ChoiceEntry Choices(string prompt) => prompt.Any(IsCjk)
-        ? new ChoiceEntry("接下來要做什麼？", ["給我長一點的回覆", "示範錯誤"])
-        : new ChoiceEntry("What next?", ["Give me a long reply", "Show me an error"]);
+    public static ChoiceEntry Choices(string prompt) => LanguageOf(prompt) switch
+    {
+        DemoLanguage.TraditionalChinese => new ChoiceEntry("接下來要做什麼？", ["給我長一點的回覆", "示範錯誤"]),
+        DemoLanguage.SimplifiedChinese => new ChoiceEntry("接下来要做什么？", ["给我长一点的回复", "演示错误"]),
+        _ => new ChoiceEntry("What next?", ["Give me a long reply", "Show me an error"]),
+    };
 
     public static bool AsksForError(string prompt) =>
-        prompt.Contains("error", StringComparison.OrdinalIgnoreCase) || prompt.Contains("錯誤", StringComparison.Ordinal);
+        prompt.Contains("error", StringComparison.OrdinalIgnoreCase)
+        || prompt.Contains("錯誤", StringComparison.Ordinal)
+        || prompt.Contains("错误", StringComparison.Ordinal);
 
     public static bool AsksForLongReply(string prompt) =>
-        prompt.Contains("long", StringComparison.OrdinalIgnoreCase) || prompt.Contains("長", StringComparison.Ordinal);
+        prompt.Contains("long", StringComparison.OrdinalIgnoreCase)
+        || prompt.Contains('長', StringComparison.Ordinal)
+        || prompt.Contains('长', StringComparison.Ordinal);
 
-    public static bool IsChinese(string prompt) => prompt.Any(IsCjk);
+    /// <summary>Returns the language of a prompt: Chinese when it has any CJK character, in the script it uses.</summary>
+    public static DemoLanguage LanguageOf(string prompt)
+    {
+        if (!prompt.Any(IsCjk))
+        {
+            return DemoLanguage.English;
+        }
+        return prompt.Any(character => SimplifiedOnly.Contains(character, StringComparison.Ordinal))
+            ? DemoLanguage.SimplifiedChinese
+            : DemoLanguage.TraditionalChinese;
+    }
 
     private static bool IsCjk(char character) => character is >= '\u3400' and <= '\u9FFF';
 }
