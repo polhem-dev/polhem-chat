@@ -17,7 +17,7 @@ public sealed class GallerySession
     {
         Runner = new ChatRunner(DemoTools.WithTools(new DemoChatClient())) { Options = DemoTools.Options };
         Runner.Conversation.DescribeToolCall = ToolTitles.Describe;
-        Culture = ToolTitles.IsTraditionalChinese(CultureInfo.CurrentUICulture) ? ToolTitles.Chinese : ToolTitles.English;
+        Culture = ToolTitles.LanguageOf(CultureInfo.CurrentUICulture);
     }
 
     /// <summary>Gets the runner of the Runner tab.</summary>

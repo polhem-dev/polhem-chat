@@ -13,6 +13,8 @@
       <ComboBox Name="LanguageBox" VerticalAlignment="Center" MinWidth="110">
         <ComboBoxItem Content="English" />
         <ComboBoxItem Content="繁體中文" />
+        <ComboBoxItem Content="简体中文" />
+        <ComboBoxItem Content="日本語" />
       </ComboBox>
     </WrapPanel>
 

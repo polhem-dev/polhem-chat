@@ -8,6 +8,8 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+- `ChatStrings` 新增簡體中文與日文：`ChatStrings.ForCulture` 對 `zh-Hans` 文化特性（`zh-CN`、`zh-SG`）回傳簡體中文，對 `ja` 文化特性回傳日文，兩個 view 在這些文化特性下建立時也會顯示對應的語言。這些文化特性原本拿到的是英文。
+
 ## [0.4.0] - 2026-11-28
 
 詳細內容與遷移步驟：[docs/zh-TW/changelogs/0.4.0.md](docs/zh-TW/changelogs/0.4.0.md)

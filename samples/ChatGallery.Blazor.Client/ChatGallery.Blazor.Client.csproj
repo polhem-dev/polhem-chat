@@ -24,6 +24,7 @@
   <ItemGroup>
     <Compile Include="..\ChatGallery\ChoiceEntry.cs" Link="Shared\ChoiceEntry.cs" />
     <Compile Include="..\ChatGallery\DemoChatClient.cs" Link="Shared\DemoChatClient.cs" />
+    <Compile Include="..\ChatGallery\DemoLanguage.cs" Link="Shared\DemoLanguage.cs" />
     <Compile Include="..\ChatGallery\DemoReplies.cs" Link="Shared\DemoReplies.cs" />
     <Compile Include="..\ChatGallery\DemoTools.cs" Link="Shared\DemoTools.cs" />
     <Compile Include="..\ChatGallery\ToolTitles.cs" Link="Shared\ToolTitles.cs" />

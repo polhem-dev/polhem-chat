@@ -31,7 +31,7 @@ public sealed partial class RunnerDemo : UserControl
 
         // The short way: one line gives the view a runner, which sends, streams and stops.
         Chat.Runner = session.Runner;
-        Chat.Suggestions = ["Plan three days in Kyoto", "Give me a long reply", "Show me an error", "Delete my old notes", "規劃京都三日遊"];
+        Chat.Suggestions = ["Plan three days in Kyoto", "Give me a long reply", "Show me an error", "Delete my old notes", "規劃京都三日遊", "规划京都三日游", "京都の三日間の旅を計画して"];
 
         var providerBox = ProviderBox;
         var endpointFields = EndpointFields;
