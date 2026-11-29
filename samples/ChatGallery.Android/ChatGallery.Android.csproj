@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    The gallery on Android, to check the control under the SDK's default trim: compiled bindings, the Chinese
+    The gallery on Android, to check the control under the SDK's default trim: compiled bindings, the
     satellite assemblies and the Markdown viewer. It is not in the solution, because CI builds without the
     Android workload; build it as the README shows. Trim warnings from the dependencies are expected here, so this head
     does not treat warnings as errors.

@@ -1,6 +1,6 @@
 namespace ChatGallery;
 
-/// <summary>The texts <see cref="DemoChatClient"/> plays, in English, Traditional Chinese and Simplified Chinese.</summary>
+/// <summary>The texts <see cref="DemoChatClient"/> plays, in each <see cref="DemoLanguage"/>.</summary>
 public sealed record DemoReplies(
     string City,
     string Reasoning,
@@ -110,6 +110,39 @@ public sealed record DemoReplies(
         更多信息见[京都观光网站](https://kyoto.travel/cn/)。
         """;
 
+    private const string JapaneseAnswer = """
+        **京都の三日間**の旅程です。天気はツールで調べた予報によります。
+
+        ## 天気予報
+
+        | 日 | 天気 | 最高／最低 |
+        |----|------|-----------|
+        | 金 | 晴れ | 18／9 °C |
+        | 土 | くもり | 16／10 °C |
+        | 日 | 小雨 | 14／9 °C |
+
+        ## 旅程
+
+        1. **金曜日**：朝早く伏見稲荷大社へ行って混雑を避け、そのあと清水寺へ。
+        2. **土曜日**：嵐山の竹林と川沿いの散歩道。
+        3. **日曜日**：雨なので博物館へ。*京都国立博物館*がおすすめです。
+
+        > 日曜日は軽い傘を持っていきましょう。
+
+        **宿泊費**：$3 \times 12{,}000 = 36{,}000$ 円、一泊あたり
+        $$\frac{36{,}000}{3} = 12{,}000$$
+
+        ![三日間の旅程の地図](https://example.com/kyoto-map.png)
+
+        同じ旅程をデータで残しておく場合はこちら：
+
+        ```json
+        { "city": "京都", "days": ["伏見稲荷", "嵐山", "博物館"] }
+        ```
+
+        詳しくは[京都観光Navi](https://ja.kyoto.travel/)をご覧ください。
+        """;
+
     private static readonly DemoReplies s_english = new(
         City: "Kyoto",
         Reasoning: "The user wants a short trip plan. I should check the weather first, then put the outdoor sights on the "
@@ -135,6 +168,14 @@ public sealed record DemoReplies(
         ConnectionLost: "与模型的连接中断了。",
         Answer: SimplifiedChineseAnswer);
 
+    private static readonly DemoReplies s_japanese = new(
+        City: "京都",
+        Reasoning: "ユーザーは短い旅程を求めている。まず天気を調べ、晴れの日に屋外の名所、雨の日に博物館を入れる。",
+        ToolResult: "金：晴れ、18/9 °C。土：くもり、16/10 °C。日：小雨、14/9 °C。",
+        ToolError: "天気サービスが時間内に応答しませんでした。",
+        ConnectionLost: "モデルとの接続が切れました。",
+        Answer: JapaneseAnswer);
+
     // NOTE: Common characters that only Simplified Chinese writes this way. A prompt with any of them is taken as
     // Simplified Chinese, and any other Chinese prompt as Traditional. A scripted gallery needs no more than that.
     private const string SimplifiedOnly =
@@ -151,6 +192,7 @@ public sealed record DemoReplies(
         {
             DemoLanguage.TraditionalChinese => s_traditionalChinese,
             DemoLanguage.SimplifiedChinese => s_simplifiedChinese,
+            DemoLanguage.Japanese => s_japanese,
             _ => s_english,
         };
         return AsksForLongReply(prompt)
@@ -163,22 +205,31 @@ public sealed record DemoReplies(
     {
         DemoLanguage.TraditionalChinese => new ChoiceEntry("接下來要做什麼？", ["給我長一點的回覆", "示範錯誤"]),
         DemoLanguage.SimplifiedChinese => new ChoiceEntry("接下来要做什么？", ["给我长一点的回复", "演示错误"]),
+        DemoLanguage.Japanese => new ChoiceEntry("次はどうしますか？", ["長めの返信を見せて", "エラーを見せて"]),
         _ => new ChoiceEntry("What next?", ["Give me a long reply", "Show me an error"]),
     };
 
     public static bool AsksForError(string prompt) =>
         prompt.Contains("error", StringComparison.OrdinalIgnoreCase)
         || prompt.Contains("錯誤", StringComparison.Ordinal)
-        || prompt.Contains("错误", StringComparison.Ordinal);
+        || prompt.Contains("错误", StringComparison.Ordinal)
+        || prompt.Contains("エラー", StringComparison.Ordinal);
 
     public static bool AsksForLongReply(string prompt) =>
         prompt.Contains("long", StringComparison.OrdinalIgnoreCase)
         || prompt.Contains('長', StringComparison.Ordinal)
         || prompt.Contains('长', StringComparison.Ordinal);
 
-    /// <summary>Returns the language of a prompt: Chinese when it has any CJK character, in the script it uses.</summary>
+    /// <summary>
+    /// Returns the language of a prompt: Japanese when it has any kana, Chinese in the script it uses when it has any other
+    /// CJK character, and English otherwise.
+    /// </summary>
     public static DemoLanguage LanguageOf(string prompt)
     {
+        if (prompt.Any(IsKana))
+        {
+            return DemoLanguage.Japanese;
+        }
         if (!prompt.Any(IsCjk))
         {
             return DemoLanguage.English;
@@ -189,4 +240,6 @@ public sealed record DemoReplies(
     }
 
     private static bool IsCjk(char character) => character is >= '\u3400' and <= '\u9FFF';
+
+    private static bool IsKana(char character) => character is >= '\u3041' and <= '\u30FF';
 }

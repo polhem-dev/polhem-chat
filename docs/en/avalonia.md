@@ -88,8 +88,8 @@ language your users read, for example `PingFang TC, Microsoft JhengHei UI, Noto 
   show an entry type of your own or to replace a default. A template of your own for `AssistantReplyEntry` binds its
   viewer's `IsStreaming` to the entry's, as the default does: while the reply streams, the syntax its last block leaves
   open shows as it will once the reply is complete.
-- The texts ship in English, Traditional Chinese and Simplified Chinese. Assign `ChatStrings.ForCulture(culture)`,
-  changed as you like, to `Strings`.
+- The texts ship in English, Traditional Chinese, Simplified Chinese and Japanese. Assign
+  `ChatStrings.ForCulture(culture)`, changed as you like, to `Strings`.
 - The colors are brushes in the theme's resources (see `ChatTheme`); declare the same key in your resources to change
   one.
 - The view draws no frame by default. Set `BorderBrush`, `BorderThickness` and `CornerRadius` on it to draw one; the

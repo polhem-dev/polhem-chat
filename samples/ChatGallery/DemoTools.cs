@@ -26,7 +26,8 @@ public static class DemoTools
     public static bool AsksToDelete(string prompt) =>
         prompt.Contains("delete", StringComparison.OrdinalIgnoreCase)
         || prompt.Contains("刪除", StringComparison.Ordinal)
-        || prompt.Contains("删除", StringComparison.Ordinal);
+        || prompt.Contains("删除", StringComparison.Ordinal)
+        || prompt.Contains("削除", StringComparison.Ordinal);
 
     /// <summary>The arguments the scripted model passes: long enough to scroll, with a hidden right-to-left override.</summary>
     public static Dictionary<string, object?> Arguments(DemoLanguage language)
@@ -35,6 +36,7 @@ public static class DemoTools
         {
             DemoLanguage.TraditionalChinese => $"第 {line} 則筆記已超過一年沒有開啟。",
             DemoLanguage.SimplifiedChinese => $"第 {line} 条笔记已超过一年没有打开。",
+            DemoLanguage.Japanese => $"メモ {line} は一年以上開かれていません。",
             _ => $"Note {line} has not been opened for over a year.",
         });
         return new Dictionary<string, object?>
@@ -53,9 +55,11 @@ public static class DemoTools
         {
             (true, DemoLanguage.TraditionalChinese) => "好的，筆記都保留著，沒有刪除任何東西。",
             (true, DemoLanguage.SimplifiedChinese) => "好的，笔记都保留着，没有删除任何东西。",
+            (true, DemoLanguage.Japanese) => "わかりました。メモはそのままにして、何も削除していません。",
             (true, _) => "All right, I left the notes alone. Nothing was deleted.",
             (false, DemoLanguage.TraditionalChinese) => "已刪除。工具回報：" + text,
             (false, DemoLanguage.SimplifiedChinese) => "已删除。工具返回：" + text,
+            (false, DemoLanguage.Japanese) => "削除しました。ツールの結果：" + text,
             (false, _) => "Done. The tool said: " + text,
         };
     }

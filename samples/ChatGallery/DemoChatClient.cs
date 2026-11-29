@@ -9,7 +9,7 @@ namespace ChatGallery;
 /// of entry without a key: reasoning, a tool call and its result, a Markdown reply streamed in small pieces, and the
 /// token counts. A prompt that mentions an error plays a failing tool and a lost connection; one that asks for a long
 /// reply streams slowly, to try stopping and scrolling; one that asks to delete something calls
-/// <see cref="DemoTools.DeleteNotesTool"/>, which needs the user's approval. A prompt in Chinese gets a reply in Chinese, in the same script.
+/// <see cref="DemoTools.DeleteNotesTool"/>, which needs the user's approval. A prompt in Chinese or Japanese gets a reply in that language, Chinese in the same script.
 /// </summary>
 public sealed class DemoChatClient : IChatClient
 {
@@ -125,6 +125,7 @@ public sealed class DemoChatClient : IChatClient
         {
             DemoLanguage.TraditionalChinese => $"收到 {files.Count} 個檔案：",
             DemoLanguage.SimplifiedChinese => $"收到 {files.Count} 个文件：",
+            DemoLanguage.Japanese => $"{files.Count} 個のファイルを受け取りました：",
             _ => $"I received {files.Count} file(s):",
         };
         return heading + "\n\n" + string.Join("\n", lines);
@@ -134,6 +135,7 @@ public sealed class DemoChatClient : IChatClient
     {
         DemoLanguage.TraditionalChinese => ["好的，來看看。", "沒問題，這是我的建議。", "我重新整理了一次。"],
         DemoLanguage.SimplifiedChinese => ["好的，来看看。", "没问题，这是我的建议。", "我重新整理了一次。"],
+        DemoLanguage.Japanese => ["では、見てみましょう。", "こちらがおすすめです。", "別の形でまとめ直しました。"],
         _ => ["Sure, let's see.", "Here is what I suggest.", "Let me put it another way."],
     };
 

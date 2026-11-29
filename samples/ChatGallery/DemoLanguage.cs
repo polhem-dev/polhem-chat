@@ -6,4 +6,5 @@ public enum DemoLanguage
     English,
     TraditionalChinese,
     SimplifiedChinese,
+    Japanese,
 }

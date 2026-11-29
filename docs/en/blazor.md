@@ -153,7 +153,6 @@ with `@ref`. Some things stay with the view:
 ## Languages
 
 The texts come from `ChatStrings`, in the UI culture the view is created in (`CultureInfo.CurrentUICulture`), with
-English, Traditional Chinese and Simplified Chinese included. Give the view a `ChatStrings` of your own to choose the
-language or change a
-text. On WebAssembly, the app loads the satellite assembly of the culture it starts with, so set the culture before the
-app starts, as the ASP.NET Core globalization guide describes.
+English, Traditional Chinese, Simplified Chinese and Japanese included. Give the view a `ChatStrings` of your own to
+choose the language or change a text. On WebAssembly, the app loads the satellite assembly of the culture it starts
+with, so set the culture before the app starts, as the ASP.NET Core globalization guide describes.

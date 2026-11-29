@@ -2,7 +2,7 @@
 
   <!--
     The gallery on iOS, to check the control under the SDK's default trim and without dynamic code: compiled bindings,
-    the Chinese satellite assemblies and the Markdown viewer. It is not in the solution, because CI builds on
+    the satellite assemblies and the Markdown viewer. It is not in the solution, because CI builds on
     Linux without the iOS workload; build it on a Mac as the README shows. Trim warnings from the dependencies are
     expected here, so this head does not treat warnings as errors.
   -->

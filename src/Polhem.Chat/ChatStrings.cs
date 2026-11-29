@@ -5,8 +5,8 @@ namespace Polhem.Chat;
 
 /// <summary>
 /// The texts a chat view shows: button labels, status words and the formats of the turn summary. The package ships
-/// English, Traditional Chinese and Simplified Chinese; an application changes any of them by giving the view its own
-/// instance.
+/// English, Traditional Chinese, Simplified Chinese and Japanese; an application changes any of them by giving the view
+/// its own instance.
 /// </summary>
 /// <remarks>
 /// A view reads the strings when its templates are built, so changing a property of an instance the view already shows
@@ -259,8 +259,8 @@ public class ChatStrings
 
     /// <summary>
     /// Returns the texts for a culture: Traditional Chinese for the <c>zh-Hant</c> cultures (<c>zh-TW</c>, <c>zh-HK</c>
-    /// and <c>zh-MO</c>), Simplified Chinese for the <c>zh-Hans</c> cultures (<c>zh-CN</c> and <c>zh-SG</c>), and English
-    /// otherwise.
+    /// and <c>zh-MO</c>), Simplified Chinese for the <c>zh-Hans</c> cultures (<c>zh-CN</c> and <c>zh-SG</c>), Japanese for
+    /// the <c>ja</c> cultures, and English otherwise.
     /// </summary>
     /// <param name="culture">The culture to load the texts for.</param>
     /// <returns>A new instance, which the caller may change before assigning it to a view.</returns>

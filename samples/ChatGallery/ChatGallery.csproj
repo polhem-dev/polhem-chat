@@ -2,7 +2,7 @@
 
   <!--
     The gallery shared by the desktop and iOS heads: the chat view on Fluent or Semi, light or dark, in English,
-    Traditional Chinese or Simplified Chinese, used both ways (with a runner, and driven by the host), with an entry type of its own. It
+    Traditional Chinese, Simplified Chinese or Japanese, used both ways (with a runner, and driven by the host), with an entry type of its own. It
     answers with a scripted client, so it runs without a key; an OpenAI-compatible endpoint can be plugged in instead.
     It uses the Avalonia version applications use, newer than the control's minimum.
   -->

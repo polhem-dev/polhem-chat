@@ -14,8 +14,10 @@ public static class ToolTitles
 
     public static CultureInfo SimplifiedChinese { get; } = CultureInfo.GetCultureInfo("zh-Hans");
 
+    public static CultureInfo Japanese { get; } = CultureInfo.GetCultureInfo("ja");
+
     /// <summary>Gets the languages in the order of the gallery's language box.</summary>
-    public static IReadOnlyList<CultureInfo> Languages { get; } = [English, TraditionalChinese, SimplifiedChinese];
+    public static IReadOnlyList<CultureInfo> Languages { get; } = [English, TraditionalChinese, SimplifiedChinese, Japanese];
 
     /// <summary>The title of a tool card, which the application provides instead of the tool's name.</summary>
     public static string? Describe(FunctionCallContent call) => call.Name switch
@@ -28,7 +30,7 @@ public static class ToolTitles
 
     /// <summary>
     /// Returns the gallery language a culture belongs to: Traditional Chinese for the <c>zh-Hant</c> family, Simplified
-    /// Chinese for the <c>zh-Hans</c> family, and English otherwise.
+    /// Chinese for the <c>zh-Hans</c> family, Japanese for the <c>ja</c> family, and English otherwise.
     /// </summary>
     public static CultureInfo LanguageOf(CultureInfo culture)
     {

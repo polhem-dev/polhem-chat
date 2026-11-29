@@ -140,6 +140,6 @@ view 本身不畫外框。請在它的容器上畫，做法和 `ChatGallery.Blaz
 
 ## 語言
 
-介面文字來自 `ChatStrings`，採用建立 view 時的 UI 文化特性（`CultureInfo.CurrentUICulture`），內建英文、繁體中文與簡體中文。給 view
+介面文字來自 `ChatStrings`，採用建立 view 時的 UI 文化特性（`CultureInfo.CurrentUICulture`），內建英文、繁體中文、簡體中文與日文。給 view
 一個自己的 `ChatStrings`，即可選擇語言或修改文字。在 WebAssembly 中，應用程式會載入啟動時文化特性的附屬組件，所以請依 ASP.NET
 Core 全球化指南的說明，在應用程式啟動前設定文化特性。
