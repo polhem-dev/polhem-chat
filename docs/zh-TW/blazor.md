@@ -73,8 +73,25 @@ Enter 送出，Shift+Enter 換行，Esc 或停止鈕停止回覆。
 ## 回覆中的圖片
 
 回覆是模型產生的文字，不可信任。提示注入可以讓模型寫出一張圖片，其網址夾帶對話內容；載入這張圖片，就會把這些資料送到圖片
-所在的伺服器。因此回覆不顯示圖片，只顯示它的替代文字。要允許圖片，請把 `MarkdownOptions` 設為自己的選項；新建的
-`MarkdownOptions` 允許 `https` 圖片。
+所在的伺服器。因此回覆不顯示圖片，只顯示它的替代文字。要允許圖片，請把 `MarkdownOptions` 設為自己的選項。新建的
+`MarkdownOptions` 允許任何主機的 `https` 圖片；把自己掌控的主機列在 `AllowedImageHosts`，就只載入這些主機的圖片：
+
+```razor
+<ChatView Runner="runner" MarkdownOptions="replyOptions" />
+
+@code {
+    private readonly MarkdownOptions replyOptions = CreateReplyOptions();
+
+    private static MarkdownOptions CreateReplyOptions()
+    {
+        var options = new MarkdownOptions();
+        options.AllowedImageHosts.Add("docs.example.com");
+        return options;
+    }
+}
+```
+
+這些圖片由瀏覽器載入，瀏覽器會跟著轉址到任何地方，所以只列自己掌控、沒有開放式轉址的主機。
 
 ## Blazor Server 上的附件
 

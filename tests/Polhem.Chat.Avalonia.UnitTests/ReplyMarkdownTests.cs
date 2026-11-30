@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
 using Avalonia.Controls;
@@ -108,6 +109,32 @@ public class ReplyMarkdownTests(HeadlessSession session)
         Settle(window);
 
         Assert.Empty(Assert.IsType<MarkdownOptions>(viewer.Options).AllowedImageSchemes);
+    });
+
+    [Fact(DisplayName = "Options with a host list load the images of the listed hosts only")]
+    public Task Images_OptionsWithHostList_LoadListedHostsOnly() => session.RunAsync(async () =>
+    {
+        using var listener = new ConnectionCounter();
+        var conversation = new ChatConversation();
+        conversation.Entries.Add(new AssistantReplyEntry(Reply(listener)));
+        var view = new ChatView { Conversation = conversation };
+        var window = Show(view);
+
+        var other = new MarkdownOptions();
+        other.AllowedImageHosts.Add("docs.example.com");
+        view.MarkdownOptions = other;
+        Settle(window);
+        await Task.Delay(s_quietPeriod);
+
+        Assert.Equal(0, listener.Count);
+
+        var listed = new MarkdownOptions();
+        listed.AllowedImageHosts.Add("127.0.0.1:" + listener.Port.ToString(CultureInfo.InvariantCulture));
+        view.MarkdownOptions = listed;
+        Settle(window);
+        await listener.WaitForAsync(2);
+
+        Assert.Equal(2, listener.Count);
     });
 
     [Fact(DisplayName = "A reply that keeps streaming while the view is out of the window loads no image")]

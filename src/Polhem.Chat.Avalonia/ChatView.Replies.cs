@@ -31,8 +31,10 @@ public partial class ChatView
     /// </para>
     /// <para>
     /// Assigning an instance hands that choice to the application, and a new
-    /// <see cref="Polhem.Markdown.MarkdownOptions"/> loads images over <c>https</c>. Assign a new instance to change the
-    /// options; changing the sets of the assigned one does not rebuild the replies already shown.
+    /// <see cref="Polhem.Markdown.MarkdownOptions"/> loads images over <c>https</c> from any host. List the hosts the
+    /// application controls in <see cref="Polhem.Markdown.MarkdownOptions.AllowedImageHosts"/> to load images from them
+    /// only. Assign a new instance to change the options; changing the sets of the assigned one does not rebuild the
+    /// replies already shown.
     /// </para>
     /// <para>
     /// Only the package's own reply template applies this property. A template the application registers for
