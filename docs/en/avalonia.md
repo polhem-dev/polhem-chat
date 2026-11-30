@@ -80,8 +80,8 @@ options.AllowedImageHosts.Add("docs.example.com");    // images from your own ho
 Chat.MarkdownOptions = options;
 ```
 
-A plain host matches that host only; `*.example.com` matches its subdomains. List only hosts you control, with no open
-redirect, and see Polhem.Markdown's documentation of `AllowedImageHosts` for the full rules.
+List only hosts you control, with no open redirect: a host whose requests others can read gives no protection.
+Polhem.Markdown's documentation of `AllowedImageHosts` gives the matching rules, for subdomains and ports among them.
 
 The same options decide which links can be clicked and how relative links resolve.
 

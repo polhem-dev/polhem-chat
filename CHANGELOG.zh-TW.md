@@ -9,7 +9,7 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 ## [Unreleased]
 
 - 回覆可以只載入特定主機的圖片：Polhem.Markdown 0.6.1 的 `MarkdownOptions.AllowedImageHosts` 可用在兩個 view 的 `MarkdownOptions`，應用程式不必開放所有 `https` 主機，就能顯示自己主機的圖片。做法見指南。
-- **變更：** 兩個 view 改用 `Polhem.Markdown.Avalonia` 與 `Polhem.Markdown.Blazor` 0.6.1，連帶使用 `Polhem.Markdown` 0.6.1。自行引用其中任一套件的應用程式也要改用 0.6.1。
+- **變更：** 兩個 view 改用 `Polhem.Markdown.Avalonia` 與 `Polhem.Markdown.Blazor` 0.6.1，連帶使用 `Polhem.Markdown` 0.6.1。兩個 viewer 都把 `Polhem.Markdown` 鎖定在 0.6.1，所以自行引用 `Polhem.Markdown` 的應用程式要用 0.6.1，自行引用 viewer 套件的要用 0.6.1 以上。
 
 ## [0.5.0] - 2026-11-29
 

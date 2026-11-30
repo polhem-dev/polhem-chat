@@ -74,8 +74,8 @@ options.AllowedImageHosts.Add("docs.example.com");    // 只載入自己主機�
 Chat.MarkdownOptions = options;
 ```
 
-單純的主機名稱只比對該主機；`*.example.com` 比對它的子網域。只列自己掌控、沒有開放式轉址的主機；完整規則見 Polhem.Markdown
-中 `AllowedImageHosts` 的說明。
+只列自己掌控、沒有開放式轉址的主機：別人看得到請求紀錄的主機，起不了保護作用。比對規則（包括子網域與連接埠）見
+Polhem.Markdown 中 `AllowedImageHosts` 的說明。
 
 同一組選項也決定哪些連結可以點擊，以及相對連結如何解析。
 
