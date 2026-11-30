@@ -64,13 +64,18 @@ Chat.Commands = new ObservableCollection<PromptCommand>
 這只適用於套件內建的回覆樣板。應用程式為 `AssistantReplyEntry` 自訂的樣板使用自己的 `MarkdownViewer`，除非另外給它選項，
 否則它會載入 `https` 圖片。選項要以值設定，不要繫結到 view：viewer 一收到文字就會繪製，早於這類繫結生效的時間。
 
-要顯示圖片，請把 `MarkdownOptions` 設為自己的選項。新建的 `MarkdownOptions` 允許 `https` 圖片；請在指定之前修改
-`AllowedImageSchemes`，之後要變更時指定一個新的執行個體：
+要顯示圖片，請把 `MarkdownOptions` 設為自己的選項。新建的 `MarkdownOptions` 允許任何主機的 `https` 圖片，被注入的圖片網址
+又能送到任何伺服器。請把自己掌控的主機列在 `AllowedImageHosts`，其他主機的圖片就只顯示替代文字。請在指定選項之前修改這些
+清單，之後要變更時指定一個新的執行個體：
 
 ```csharp
-var options = new MarkdownOptions();          // Polhem.Markdown
-Chat.MarkdownOptions = options;               // 回覆會載入 https 圖片
+var options = new MarkdownOptions();                  // Polhem.Markdown
+options.AllowedImageHosts.Add("docs.example.com");    // 只載入自己主機的圖片
+Chat.MarkdownOptions = options;
 ```
+
+只列自己掌控、沒有開放式轉址的主機：別人看得到請求紀錄的主機，起不了保護作用。比對規則（包括子網域與連接埠）見
+Polhem.Markdown 中 `AllowedImageHosts` 的說明。
 
 同一組選項也決定哪些連結可以點擊，以及相對連結如何解析。
 

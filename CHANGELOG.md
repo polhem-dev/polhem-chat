@@ -9,6 +9,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Replies can load images from listed hosts only: `MarkdownOptions.AllowedImageHosts`, from Polhem.Markdown 0.6.1, works on both views' `MarkdownOptions`, so an application can show the images of its own hosts without allowing every `https` host. The guides show how.
+- **Change:** both views take `Polhem.Markdown.Avalonia` and `Polhem.Markdown.Blazor` 0.6.1, and with them `Polhem.Markdown` 0.6.1. Both viewers pin `Polhem.Markdown` to exactly 0.6.1, so an application that references it itself uses 0.6.1, and one that references a viewer package itself uses 0.6.1 or later.
+
 ## [0.5.0] - 2026-11-29
 
 Details and migration steps: [docs/en/changelogs/0.5.0.md](docs/en/changelogs/0.5.0.md)

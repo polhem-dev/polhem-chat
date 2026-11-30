@@ -94,8 +94,11 @@ public sealed partial class ChatView : IAsyncDisposable
     /// A reply is the model's text, and an image in it loads from wherever the model points it: a prompt injection can
     /// make the model write an image whose address carries what the conversation holds, and loading it sends that to the
     /// address's server. So by default an image shows as its alternative text. Assigning an instance hands that choice to
-    /// the application, and a new <see cref="Polhem.Markdown.MarkdownOptions"/> loads images over <c>https</c>. Give the view
-    /// a new instance to change the options: changing the sets of the one it already shows does not redraw the replies.
+    /// the application, and a new <see cref="Polhem.Markdown.MarkdownOptions"/> loads images over <c>https</c> from any
+    /// host. <see cref="Polhem.Markdown.MarkdownOptions.AllowedImageHosts"/> narrows that to listed hosts, but the browser
+    /// loads the images and follows a redirect anywhere, so list only hosts the application controls, with no open
+    /// redirect; a host whose requests others can read gives no protection. Give the view a new instance to change the
+    /// options: changing the sets of the one it already shows does not redraw the replies.
     /// </remarks>
     [Parameter]
     public MarkdownOptions? MarkdownOptions { get; set; }

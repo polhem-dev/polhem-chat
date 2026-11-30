@@ -78,8 +78,26 @@ The view follows an observable collection as the application changes it. Without
 
 A reply is the model's text, so it is not trusted. A prompt injection can have the model write an image whose address
 carries data from the conversation, and loading the image would send that data to the image's server. Replies
-therefore show no images, only their alternative text. Set `MarkdownOptions` to options of your own to allow them; a
-new `MarkdownOptions` allows images over `https`.
+therefore show no images, only their alternative text. Set `MarkdownOptions` to options of your own to allow them. A
+new `MarkdownOptions` allows images over `https` from any host; list the hosts you control in `AllowedImageHosts` to load
+images from them only:
+
+```razor
+<ChatView Runner="runner" MarkdownOptions="replyOptions" />
+
+@code {
+    private readonly MarkdownOptions replyOptions = CreateReplyOptions();
+
+    private static MarkdownOptions CreateReplyOptions()
+    {
+        var options = new MarkdownOptions();
+        options.AllowedImageHosts.Add("docs.example.com");
+        return options;
+    }
+}
+```
+
+The browser loads these images and follows a redirect anywhere, so list only hosts you control, with no open redirect.
 
 ## Attachments on Blazor Server
 

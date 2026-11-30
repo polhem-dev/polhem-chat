@@ -69,13 +69,19 @@ This holds for the package's reply template. A template of your own for `Assista
 `MarkdownViewer`, which loads `https` images unless you give it options. Set them as a value, not through a binding to
 the view, because the viewer renders as soon as its text arrives, before such a binding resolves.
 
-To show images, set `MarkdownOptions` to options of your own. A new `MarkdownOptions` allows images over `https`;
-change `AllowedImageSchemes` before assigning it, and assign a new instance to change it later:
+To show images, set `MarkdownOptions` to options of your own. A new `MarkdownOptions` allows images over `https` from
+any host, which lets the address of an injected image reach any server again. List the hosts you control in
+`AllowedImageHosts`, and an image from any other host shows its alternative text. Change the sets before assigning the
+options, and assign a new instance to change them later:
 
 ```csharp
-var options = new MarkdownOptions();          // Polhem.Markdown
-Chat.MarkdownOptions = options;               // replies now load https images
+var options = new MarkdownOptions();                  // Polhem.Markdown
+options.AllowedImageHosts.Add("docs.example.com");    // images from your own hosts only
+Chat.MarkdownOptions = options;
 ```
+
+List only hosts you control, with no open redirect: a host whose requests others can read gives no protection.
+Polhem.Markdown's documentation of `AllowedImageHosts` gives the matching rules, for subdomains and ports among them.
 
 The same options decide which links can be clicked and how relative links resolve.
 
