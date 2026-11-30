@@ -8,6 +8,10 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-30
+
+詳細內容與遷移步驟：[docs/zh-TW/changelogs/0.6.0.md](docs/zh-TW/changelogs/0.6.0.md)
+
 - 回覆可以只載入特定主機的圖片：Polhem.Markdown 0.6.1 的 `MarkdownOptions.AllowedImageHosts` 可用在兩個 view 的 `MarkdownOptions`，應用程式不必開放所有 `https` 主機，就能顯示自己主機的圖片。做法見指南。
 - **變更：** 兩個 view 改用 `Polhem.Markdown.Avalonia` 與 `Polhem.Markdown.Blazor` 0.6.1，連帶使用 `Polhem.Markdown` 0.6.1。兩個 viewer 都把 `Polhem.Markdown` 鎖定在 0.6.1，所以自行引用 `Polhem.Markdown` 的應用程式要用 0.6.1，自行引用 viewer 套件的要用 0.6.1 以上。
 
@@ -92,7 +96,8 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 - 輸入框按 Enter 送出，輸入法確認組字的 Enter 不會送出。
 - 內建英文與繁體中文字串，主題支援 Fluent 與 Semi 的淺色、深色。
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.2.1...v0.3.0
