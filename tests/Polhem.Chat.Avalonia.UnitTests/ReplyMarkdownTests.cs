@@ -188,6 +188,19 @@ public class ReplyMarkdownTests(HeadlessSession session)
         Assert.Equal(family, viewer.CjkFontFamily);
     });
 
+    [Fact(DisplayName = "The reply's viewer labels its code and table buttons with the view's texts")]
+    public Task ButtonLabels_FollowTheViewsStrings() => session.RunAsync(() =>
+    {
+        var conversation = new ChatConversation();
+        conversation.Entries.Add(new AssistantReplyEntry("| a | b |\n| - | - |\n| 1 | 2 |"));
+        var view = new ChatView { Conversation = conversation, Strings = ChatStrings.ForCulture(CultureInfo.GetCultureInfo("zh-TW")) };
+        Show(view);
+        var viewer = Assert.Single(Descendants<MarkdownViewer>(EntryView(view, 0)));
+
+        Assert.Equal("複製", viewer.CopyCodeLabel);
+        Assert.Equal("展開表格", viewer.ExpandTableLabel);
+    });
+
     [Fact(DisplayName = "A bidirectional override in a reply shows as an escape in text, inline code and code blocks, and Hebrew shows as it is")]
     public Task BidiOverride_Reply_ShowsAsEscape() => session.RunAsync(() =>
     {

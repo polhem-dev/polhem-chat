@@ -34,6 +34,7 @@ public class ChatStrings
         Reasoning = Load(nameof(Reasoning), culture);
         Copy = Load(nameof(Copy), culture);
         CopyCode = Load(nameof(CopyCode), culture);
+        ExpandTable = Load(nameof(ExpandTable), culture);
         JumpToLatest = Load(nameof(JumpToLatest), culture);
         EmptyTitle = Load(nameof(EmptyTitle), culture);
         ToolRunning = Load(nameof(ToolRunning), culture);
@@ -102,6 +103,11 @@ public class ChatStrings
 
     /// <summary>Gets or sets the label of the button that copies a code block inside a reply.</summary>
     public string CopyCode { get; set; }
+
+    /// <summary>
+    /// Gets or sets the label of the button that opens a table too wide for a reply over the window or the page.
+    /// </summary>
+    public string ExpandTable { get; set; }
 
     /// <summary>Gets or sets the label of the button that scrolls back to the newest entry.</summary>
     public string JumpToLatest { get; set; }

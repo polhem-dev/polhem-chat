@@ -36,6 +36,9 @@
   <data name="CopyCode" xml:space="preserve">
     <value>コピー</value>
   </data>
+  <data name="ExpandTable" xml:space="preserve">
+    <value>表を拡大表示</value>
+  </data>
   <data name="JumpToLatest" xml:space="preserve">
     <value>最新へ移動</value>
   </data>
