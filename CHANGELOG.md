@@ -9,6 +9,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-02
+
+Details and migration steps: [docs/en/changelogs/0.7.0.md](docs/en/changelogs/0.7.0.md)
+
 - `ChatRunner.SupersedesEarlierContext` sends earlier prompts' context by its label alone: the latest prompt that carries a `PromptContext` the function accepts, and every prompt after it, send their context in full, and each earlier context goes to the model as its label with a note that it is not repeated. An application that sends the same document with each prompt no longer sends a copy of it for every earlier prompt. `SaveHistory` and the views keep every context's text; nothing changes for an application that does not set it.
 - A table wider than a reply shows a button at its top right corner that opens the whole table over the window (Avalonia) or the page (Blazor), where it scrolls both ways. `ChatStrings.ExpandTable` labels the button, in every language the package ships.
 - **Change:** both views take `Polhem.Markdown.Avalonia` and `Polhem.Markdown.Blazor` 0.8.0, and with them `Polhem.Markdown` 0.8.0 and the viewer fixes since 0.6.1: the Avalonia viewer no longer reads a `file` image that names a Windows network share, and an unchecked task box stands out from the background. Both viewers pin `Polhem.Markdown` to exactly 0.8.0, so an application that references it itself uses 0.8.0, and one that references a viewer package itself uses 0.8.0 or later. In the Blazor view, a reply's table cells now keep their text on one line, so a wide table scrolls sideways instead of breaking its words.
@@ -101,7 +105,8 @@ Details: [docs/en/changelogs/0.1.0.md](docs/en/changelogs/0.1.0.md)
 - The prompt box sends on Enter and ignores the Enter that confirms an input method's composition.
 - English and Traditional Chinese texts, and a theme for Fluent and Semi, light and dark.
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.3.0...v0.4.0

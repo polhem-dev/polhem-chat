@@ -128,6 +128,8 @@ Polhem.Chat.ChatRunner.ResponseReceived -> System.EventHandler<Polhem.Chat.Respo
 Polhem.Chat.ChatRunner.SendAsync(string! text, System.Collections.Generic.IReadOnlyList<Microsoft.Extensions.AI.DataContent!>! attachments, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Polhem.Chat.ChatTurnResult?>!
 Polhem.Chat.ChatRunner.SendAsync(string! text, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Polhem.Chat.ChatTurnResult?>!
 Polhem.Chat.ChatRunner.Stop() -> void
+Polhem.Chat.ChatRunner.SupersedesEarlierContext.get -> System.Func<Polhem.Chat.PromptContext!, bool>?
+Polhem.Chat.ChatRunner.SupersedesEarlierContext.set -> void
 Polhem.Chat.ChatStrings
 Polhem.Chat.ChatStrings.Approve.get -> string!
 Polhem.Chat.ChatStrings.Approve.set -> void
@@ -174,6 +176,8 @@ Polhem.Chat.ChatStrings.ElapsedFormat.get -> string!
 Polhem.Chat.ChatStrings.ElapsedFormat.set -> void
 Polhem.Chat.ChatStrings.EmptyTitle.get -> string!
 Polhem.Chat.ChatStrings.EmptyTitle.set -> void
+Polhem.Chat.ChatStrings.ExpandTable.get -> string!
+Polhem.Chat.ChatStrings.ExpandTable.set -> void
 Polhem.Chat.ChatStrings.JumpToLatest.get -> string!
 Polhem.Chat.ChatStrings.JumpToLatest.set -> void
 Polhem.Chat.ChatStrings.KilobytesFormat.get -> string!
