@@ -17,6 +17,9 @@ internal static class PromptContextRecord
 {
     public const string LabelKey = "polhem.chat.contextLabel";
 
+    /// <summary>What the model reads in place of a context that a later prompt supersedes.</summary>
+    public const string Superseded = "Sent with this earlier prompt and not repeated; a later prompt carries the current text.";
+
     public static TextContent Create(PromptContext context) =>
         new(context.Text)
         {
@@ -48,7 +51,9 @@ internal static class PromptContextRecord
     /// Returns the message as it is sent to the model: its context wrapped with each label and joined with the prompt's
     /// text into one text block, ahead of the files; or the message itself when it has no context.
     /// </summary>
-    public static ChatMessage ToRequest(ChatMessage message)
+    /// <param name="message">A message of the history.</param>
+    /// <param name="labelsOnly">Whether each context is sent as its label with <see cref="Superseded"/> in place of its text.</param>
+    public static ChatMessage ToRequest(ChatMessage message, bool labelsOnly = false)
     {
         if (!message.Contents.Any(IsContext))
         {
@@ -60,7 +65,7 @@ internal static class PromptContextRecord
         {
             if (Read(content) is { } context)
             {
-                Append(builder, context);
+                Append(builder, labelsOnly ? new PromptContext(context.Label, Superseded) : context);
             }
             else
             {

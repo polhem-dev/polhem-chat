@@ -8,6 +8,8 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+- `ChatRunner.SupersedesEarlierContext` 讓較早提問的 context 只送標籤：最近一則帶有此函式接受之 `PromptContext` 的提問，以及之後的每則提問，照常送出完整 context；更早的每份 context 只以標籤加一句「不再重送」的說明交給模型。每則提問都附上同一份文件的應用程式，不再為每則較早的提問各送一份。`SaveHistory` 與兩個 view 仍保留每份 context 的全文；沒設定的應用程式行為不變。
+
 ## [0.6.0] - 2026-11-30
 
 詳細內容與遷移步驟：[docs/zh-TW/changelogs/0.6.0.md](docs/zh-TW/changelogs/0.6.0.md)

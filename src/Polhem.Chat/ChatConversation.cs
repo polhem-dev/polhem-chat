@@ -264,14 +264,25 @@ public sealed class ChatConversation : INotifyPropertyChanged
     /// Returns the history to send to the model: the summaries this package keeps in it are left out, and so are
     /// messages that had nothing else; a prompt's context is joined with its text.
     /// </summary>
-    internal List<ChatMessage> CreateRequestMessages()
+    /// <param name="supersedesEarlierContext">
+    /// When set, the context of each prompt before the latest one that carries a context it accepts is sent by its label
+    /// alone; see <see cref="ChatRunner.SupersedesEarlierContext"/>.
+    /// </param>
+    internal List<ChatMessage> CreateRequestMessages(Func<PromptContext, bool>? supersedesEarlierContext = null)
     {
+        var superseding = supersedesEarlierContext is null
+            ? -1
+            : _history.FindLastIndex(message =>
+                message.Role == ChatRole.User && PromptContextRecord.ReadAll(message).Any(supersedesEarlierContext));
         var messages = new List<ChatMessage>(_history.Count);
-        foreach (var message in _history)
+        for (var index = 0; index < _history.Count; index++)
         {
+            var message = _history[index];
             if (!message.Contents.Any(content => content is UsageContent))
             {
-                messages.Add(message.Role == ChatRole.User ? PromptContextRecord.ToRequest(message) : message);
+                messages.Add(message.Role == ChatRole.User
+                    ? PromptContextRecord.ToRequest(message, labelsOnly: index < superseding)
+                    : message);
                 continue;
             }
             var contents = message.Contents.Where(content => content is not UsageContent).ToList();

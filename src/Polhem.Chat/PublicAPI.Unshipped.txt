@@ -1,1 +1,3 @@
 #nullable enable
+Polhem.Chat.ChatRunner.SupersedesEarlierContext.get -> System.Func<Polhem.Chat.PromptContext!, bool>?
+Polhem.Chat.ChatRunner.SupersedesEarlierContext.set -> void
