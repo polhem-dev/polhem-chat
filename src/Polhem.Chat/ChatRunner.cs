@@ -72,6 +72,30 @@ public sealed class ChatRunner : INotifyPropertyChanged
     /// <summary>Gets or sets the options sent with every request: model, instructions, tools and so on.</summary>
     public ChatOptions? Options { get; set; }
 
+    /// <summary>
+    /// Gets or sets the function that tells whether a prompt's context supersedes the context of earlier prompts, so
+    /// that those are sent by their labels alone. <see langword="null"/>, the default, sends every prompt's context in
+    /// full.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The model receives the whole history with every request, so an application that sends the same document with each
+    /// prompt sends a copy of it for every earlier prompt too, most of them out of date. When this is set, the latest
+    /// prompt that carries a <see cref="PromptContext"/> it returns <see langword="true"/> for, and every prompt after it,
+    /// send their context in full. Each context of an earlier prompt is sent as its label with a short note that it is not
+    /// repeated, so the model still knows what the prompt was about. When no prompt carries such a context, every
+    /// context is sent in full.
+    /// </para>
+    /// <para>
+    /// Only the request changes: the history that <see cref="ChatConversation.SaveHistory"/> returns and the entries a view
+    /// shows keep every context's text. The function is read when a request is sent, so a change applies to the next
+    /// one. For example, <c>context =&gt; context.Label == "Document"</c> sends the document of the latest prompt that
+    /// carries one, and a function that always returns <see langword="true"/> sends only the context of the latest
+    /// prompt that has any.
+    /// </para>
+    /// </remarks>
+    public Func<PromptContext, bool>? SupersedesEarlierContext { get; set; }
+
     /// <summary>Gets a value indicating whether a turn is in progress.</summary>
     public bool IsRunning
     {
@@ -255,7 +279,7 @@ public sealed class ChatRunner : INotifyPropertyChanged
     /// </summary>
     private async Task StreamAsync(ChatTurn turn, CancellationToken cancellationToken)
     {
-        var messages = Conversation.CreateRequestMessages();
+        var messages = Conversation.CreateRequestMessages(SupersedesEarlierContext);
         var requests = new RequestCounter();
         turn.BeginCall();
         while (true)
@@ -278,7 +302,7 @@ public sealed class ChatRunner : INotifyPropertyChanged
             // WARNING: The client runs the approved calls before it asks the model again. A stop that came with the
             // decision must end the turn here, or the calls would run after the user asked to stop.
             cancellationToken.ThrowIfCancellationRequested();
-            messages = [.. Conversation.CreateRequestMessages(), .. turn.Messages];
+            messages = [.. Conversation.CreateRequestMessages(SupersedesEarlierContext), .. turn.Messages];
             requests.Continue();
         }
     }
