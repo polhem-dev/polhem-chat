@@ -1,5 +1,1 @@
 #nullable enable
-Polhem.Chat.ChatRunner.SupersedesEarlierContext.get -> System.Func<Polhem.Chat.PromptContext!, bool>?
-Polhem.Chat.ChatRunner.SupersedesEarlierContext.set -> void
-Polhem.Chat.ChatStrings.ExpandTable.get -> string!
-Polhem.Chat.ChatStrings.ExpandTable.set -> void

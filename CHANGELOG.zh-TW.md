@@ -8,6 +8,10 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-02
+
+詳細內容與遷移步驟：[docs/zh-TW/changelogs/0.7.0.md](docs/zh-TW/changelogs/0.7.0.md)
+
 - `ChatRunner.SupersedesEarlierContext` 讓較早提問的 context 只送標籤：最近一則帶有此函式接受之 `PromptContext` 的提問，以及之後的每則提問，照常送出完整 context；更早的每份 context 只以標籤加一句「不再重送」的說明交給模型。每則提問都附上同一份文件的應用程式，不再為每則較早的提問各送一份。`SaveHistory` 與兩個 view 仍保留每份 context 的全文；沒設定的應用程式行為不變。
 - 比回覆寬的表格，右上角會出現一個按鈕，把整張表格蓋在視窗（Avalonia）或頁面（Blazor）上展開，可上下左右捲動。按鈕文字是 `ChatStrings.ExpandTable`，套件附帶的每種語言都有翻譯。
 - **變更：** 兩個 view 改用 `Polhem.Markdown.Avalonia` 與 `Polhem.Markdown.Blazor` 0.8.0，連帶使用 `Polhem.Markdown` 0.8.0，並帶入 0.6.1 之後的 viewer 修正：Avalonia viewer 不再讀取指向 Windows 網路共用資料夾的 `file` 圖片，未勾選的工作項目方框也與背景有足夠對比。兩個 viewer 都把 `Polhem.Markdown` 鎖定在 0.8.0，所以自行引用 `Polhem.Markdown` 的應用程式要用 0.8.0，自行引用 viewer 套件的要用 0.8.0 以上。Blazor view 裡回覆的表格儲存格改為不換行，寬表格會橫向捲動，不再把字拆開擠進畫面。
@@ -100,7 +104,8 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 - 輸入框按 Enter 送出，輸入法確認組字的 Enter 不會送出。
 - 內建英文與繁體中文字串，主題支援 Fluent 與 Semi 的淺色、深色。
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.3.0...v0.4.0
