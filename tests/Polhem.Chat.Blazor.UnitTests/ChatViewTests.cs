@@ -190,6 +190,24 @@ public class ChatViewTests : BunitContext
         Assert.Contains("html theirs", view.Find(".pch-reply").TextContent, StringComparison.Ordinal);
     }
 
+    [Fact(DisplayName = "A reply labels its code and table buttons with the view's texts")]
+    public void Reply_ButtonLabels_FollowTheViewsStrings()
+    {
+        var conversation = new ChatConversation();
+        conversation.AddUserPrompt("Hi");
+        var turn = conversation.BeginTurn();
+        turn.Apply(Update(new TextContent("```\ncode\n```\n\n| a | b |\n| - | - |\n| 1 | 2 |")));
+        turn.Complete();
+
+        var view = HostDriven(conversation);
+        view.Render(parameters => parameters.Add(v => v.Strings, ChatStrings.ForCulture(CultureInfo.GetCultureInfo("zh-TW"))));
+
+        Assert.Equal("複製", view.Find(".pch-reply .pmd-copy").GetAttribute("aria-label"));
+        var expand = view.Find(".pch-reply .pmd-table-expand");
+        Assert.Equal("展開表格", expand.GetAttribute("aria-label"));
+        Assert.Equal("展開表格", expand.GetAttribute("title"));
+    }
+
     [Fact(DisplayName = "A bidirectional override in a reply shows as an escape in text, inline code and code blocks, and Hebrew shows as it is")]
     public void Reply_BidiOverride_ShowsAsEscape()
     {
