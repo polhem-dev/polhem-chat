@@ -200,7 +200,7 @@ public class ComposingTests : BunitContext
         view.WaitForAssertion(() => Assert.Single(view.FindAll(".pch-edit")));
         await view.Find(".pch-edit").ClickAsync(new());
 
-        view.Find(".pch-cancel-edit").Click();
+        await view.Find(".pch-cancel-edit").ClickAsync(new());
 
         Assert.False(view.Instance.IsEditingPrompt);
         Assert.Equal(string.Empty, view.Find(".pch-prompt-box").GetAttribute("value"));
