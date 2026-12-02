@@ -9,6 +9,14 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-02
+
+Details and migration steps: [docs/en/changelogs/0.8.0.md](docs/en/changelogs/0.8.0.md)
+
+- **Change:** both views take `Polhem.Markdown.Avalonia` and `Polhem.Markdown.Blazor` 0.9.0, and with them `Polhem.Markdown` 0.9.0. Both viewers pin `Polhem.Markdown` to exactly 0.9.0, so an application that references it itself uses 0.9.0, and one that references a viewer package itself uses 0.9.0 or later.
+- **Change:** Mermaid diagrams in replies are drawn by [Mermaider](https://github.com/nullean/mermaider), a new dependency of `Polhem.Markdown`: more diagram types are drawn, and a diagram with a statement Mermaider does not read shows as code. In the Blazor view the `.pmd-d-*` classes are gone and `--pmd-diagram-bg` sets the diagram background.
+- Text copied from a reply in the Blazor view is the text the Avalonia view copies: an image is its alternative text and an inline formula its LaTeX.
+
 ## [0.7.0] - 2026-12-02
 
 Details and migration steps: [docs/en/changelogs/0.7.0.md](docs/en/changelogs/0.7.0.md)
@@ -105,7 +113,8 @@ Details: [docs/en/changelogs/0.1.0.md](docs/en/changelogs/0.1.0.md)
 - The prompt box sends on Enter and ignores the Enter that confirms an input method's composition.
 - English and Traditional Chinese texts, and a theme for Fluent and Semi, light and dark.
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...v0.5.0
