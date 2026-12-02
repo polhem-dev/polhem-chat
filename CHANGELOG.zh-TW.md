@@ -8,6 +8,14 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-02
+
+詳細內容與遷移步驟：[docs/zh-TW/changelogs/0.8.0.md](docs/zh-TW/changelogs/0.8.0.md)
+
+- **變更：** 兩個 view 改用 `Polhem.Markdown.Avalonia` 與 `Polhem.Markdown.Blazor` 0.9.0，連帶使用 `Polhem.Markdown` 0.9.0。兩個 viewer 都把 `Polhem.Markdown` 鎖定在 0.9.0，所以自行引用 `Polhem.Markdown` 的應用程式要用 0.9.0，自行引用 viewer 套件的要用 0.9.0 以上。
+- **變更：** 回覆中的 Mermaid 圖改由 [Mermaider](https://github.com/nullean/mermaider) 繪製，`Polhem.Markdown` 新增相依於它：能畫出更多圖表類型，含 Mermaider 不支援之敘述的圖則以程式碼顯示。Blazor view 的 `.pmd-d-*` 類別已移除，改以 `--pmd-diagram-bg` 設定圖表底色。
+- 從 Blazor view 的回覆複製出的文字與 Avalonia view 相同：圖片是替代文字，行內公式是 LaTeX。
+
 ## [0.7.0] - 2026-12-02
 
 詳細內容與遷移步驟：[docs/zh-TW/changelogs/0.7.0.md](docs/zh-TW/changelogs/0.7.0.md)
@@ -104,7 +112,8 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 - 輸入框按 Enter 送出，輸入法確認組字的 Enter 不會送出。
 - 內建英文與繁體中文字串，主題支援 Fluent 與 Semi 的淺色、深色。
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.4.0...v0.5.0
