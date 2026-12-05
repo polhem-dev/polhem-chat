@@ -9,6 +9,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Both views take `CodeBlockActions`, buttons of the application's own on the code blocks of the replies, such as "Insert at cursor" (polhem-dev/polhem-chat#59). They are Polhem.Markdown's `MarkdownCodeBlockAction`, show once a reply has stopped streaming, and are asked again whether they show with `RefreshCodeBlockActions()` in the Avalonia view and `RefreshCodeBlockActionsAsync()` in the Blazor view. With none set, the copy button stays the only one.
+
 ## [0.8.0] - 2026-12-02
 
 Details and migration steps: [docs/en/changelogs/0.8.0.md](docs/en/changelogs/0.8.0.md)

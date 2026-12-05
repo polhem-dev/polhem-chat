@@ -32,7 +32,7 @@ Chat.Runner = new ChatRunner(chatClient);   // any IChatClient
 ## Learn more
 
 - [Guide](https://github.com/polhem-dev/polhem-chat/blob/main/docs/en/avalonia.md): running your own loop, images in
-  replies, CJK text, templates, texts and colors.
+  replies, CJK text, buttons on code blocks, templates, texts and colors.
 - [ChatGallery sample](https://github.com/polhem-dev/polhem-chat/tree/main/samples/ChatGallery): both ways of using the
   view, with scripted replies that need no key.
 - [Changelog](https://github.com/polhem-dev/polhem-chat/blob/main/CHANGELOG.md). The package is at 0.x: a minor version

@@ -93,6 +93,26 @@ Enter 送出，Shift+Enter 換行，Esc 或停止鈕停止回覆。
 
 這些圖片由瀏覽器載入，瀏覽器會跟著轉址到任何地方，所以只列自己掌控、沒有開放式轉址的主機。
 
+## 程式碼區塊上的按鈕
+
+設定 `CodeBlockActions`，就能在回覆的程式碼區塊上、每個區塊的複製鈕之前，加上應用程式自己的按鈕，例如編輯器的「插入到游標處」。
+每個按鈕是 Polhem.Markdown 的 `MarkdownCodeBlockAction`，會收到區塊的程式碼與語言。`IsVisible` 決定哪些區塊顯示它；它依據的
+狀態改變時，呼叫 `RefreshCodeBlockActionsAsync()`。請把清單存在欄位中：新的清單會重繪所有項目。
+
+```razor
+<ChatView Runner="runner" CodeBlockActions="codeActions" />
+
+@code {
+    private IReadOnlyList<MarkdownCodeBlockAction> codeActions = null!;
+
+    protected override void OnInitialized() =>
+        codeActions = [new MarkdownCodeBlockAction("插入到游標處", block => editor.Insert(block.Code))];
+}
+```
+
+回覆串流結束後才顯示這些按鈕，所以動作不會收到模型還在寫的區塊。它們只套用在 view 內建的回覆樣板；`ReplyTemplate`
+要在自己的 viewer 上設定。
+
 ## Blazor Server 上的附件
 
 設定 `AllowsAttachments` 後，使用者可以用附加鈕、把檔案拖到 view 上，或在輸入框貼上圖片來附加檔案。在 Blazor Server 上，

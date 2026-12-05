@@ -246,7 +246,8 @@
             @if (reply.Text.Length > 0)
             {
                 <MarkdownViewer Markdown="@VisibleText.EscapeBidiControls(reply.Text)" Options="ReplyOptions" CopyCodeLabel="@S.CopyCode"
-                                ExpandTableLabel="@S.ExpandTable" IsStreaming="reply.IsStreaming" />
+                                ExpandTableLabel="@S.ExpandTable" IsStreaming="reply.IsStreaming"
+                                CodeBlockActions="@(reply.IsStreaming ? null : _replyActions)" />
             }
             <div class="pch-reply-actions">
                 @if (reply.IsStopped)

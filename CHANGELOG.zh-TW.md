@@ -8,6 +8,8 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+- 兩個 view 新增 `CodeBlockActions`：應用程式自己在回覆程式碼區塊上的按鈕，例如「插入到游標處」（polhem-dev/polhem-chat#59）。按鈕是 Polhem.Markdown 的 `MarkdownCodeBlockAction`，回覆串流結束後才顯示；Avalonia view 以 `RefreshCodeBlockActions()`、Blazor view 以 `RefreshCodeBlockActionsAsync()` 重新詢問是否顯示。未設定時，複製鈕仍是唯一的按鈕。
+
 ## [0.8.0] - 2026-12-02
 
 詳細內容與遷移步驟：[docs/zh-TW/changelogs/0.8.0.md](docs/zh-TW/changelogs/0.8.0.md)

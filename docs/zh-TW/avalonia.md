@@ -82,6 +82,26 @@ Polhem.Markdown 中 `AllowedImageHosts` 的說明。
 中文或日文的粗體字可能因為使用後備字型而顯示成一般粗細。請把 `CjkFontFamily` 設為使用者所讀語言的字型，例如繁體中文用
 `PingFang TC, Microsoft JhengHei UI, Noto Sans CJK TC`。
 
+## 程式碼區塊上的按鈕
+
+設定 `CodeBlockActions`，就能在回覆的程式碼區塊上、每個區塊的複製鈕之前，加上應用程式自己的按鈕，例如編輯器的「插入到游標處」。
+每個按鈕是 Polhem.Markdown 的 `MarkdownCodeBlockAction`，會收到區塊的程式碼與語言。`IsVisible` 決定哪些區塊顯示它；它依據的
+狀態改變時（例如編輯器是否有焦點），呼叫 `RefreshCodeBlockActions()`：
+
+```csharp
+Chat.CodeBlockActions =
+[
+    new MarkdownCodeBlockAction("插入到游標處", block => editor.InsertAtCaret(block.Code))
+    {
+        IsVisible = _ => editor.IsFocused,
+    },
+];
+editor.GotFocus += (_, _) => Chat.RefreshCodeBlockActions();
+```
+
+回覆串流結束後才顯示這些按鈕，所以動作不會收到模型還在寫的區塊。它們只套用在套件內建的回覆樣板；為 `AssistantReplyEntry`
+自訂的樣板要在自己的 viewer 上設定。
+
 ## 樣板、文字與顏色
 
 - 每種對話項目都有預設樣板。在 view 的 `DataTemplates`（或任何上層元素的）加入 `DataTemplate`，就能顯示應用程式自己的

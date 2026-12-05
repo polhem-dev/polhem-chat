@@ -85,7 +85,8 @@ The [Avalonia guide](docs/en/avalonia.md) covers templates, texts and colors.
 
 Replies show no images: a reply is the model's text, and an image address in it could carry data from the conversation
 to the image's server. Set `MarkdownOptions` to allow them. For Chinese or Japanese replies, set `CjkFontFamily` so
-that bold CJK text draws bold.
+that bold CJK text draws bold. `CodeBlockActions` puts buttons of your own, such as "Insert at cursor", on the code
+blocks of the replies.
 
 ## Gallery
 

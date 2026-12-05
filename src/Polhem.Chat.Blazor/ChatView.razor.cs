@@ -44,6 +44,8 @@ public sealed partial class ChatView : IAsyncDisposable
     private ChatConversation? _shown;
     private ChatStrings? _strings;
     private MarkdownOptions? _markdownOptions;
+    private IReadOnlyList<MarkdownCodeBlockAction>? _codeBlockActions;
+    private IReadOnlyList<MarkdownCodeBlockAction>? _replyActions;
     private bool _showsActivityParameter;
     private int _revision;
     private bool _disposed;
@@ -102,6 +104,34 @@ public sealed partial class ChatView : IAsyncDisposable
     /// </remarks>
     [Parameter]
     public MarkdownOptions? MarkdownOptions { get; set; }
+
+    /// <summary>
+    /// Gets or sets the application's own buttons on the code blocks of the replies, such as "Insert at cursor", shown in
+    /// this order before the copy button, or <see langword="null"/>, the default, for none.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The view passes the list to the viewer of every reply, as
+    /// <see cref="Polhem.Markdown.Blazor.MarkdownViewer.CodeBlockActions"/>. An action receives the block's code and
+    /// language, not the reply it is in. It runs on the view's dispatcher; when it changes what the application shows, the
+    /// application renders itself again.
+    /// </para>
+    /// <para>
+    /// A reply shows the buttons once it has stopped streaming: until then its last block may still be growing, and an
+    /// action would act on code the model has not finished writing. The copy button of a block shows as before.
+    /// </para>
+    /// <para>
+    /// Each action's <see cref="MarkdownCodeBlockAction.IsVisible"/> is asked when a block renders. Call
+    /// <see cref="RefreshCodeBlockActionsAsync"/> when what it depends on changes, such as whether an editor has the focus.
+    /// A new list draws every entry again, so keep the list in a field rather than building one in the markup.
+    /// </para>
+    /// <para>
+    /// Only the view's own reply template applies this parameter. A <see cref="ReplyTemplate"/> sets the actions of its
+    /// own viewer.
+    /// </para>
+    /// </remarks>
+    [Parameter]
+    public IReadOnlyList<MarkdownCodeBlockAction>? CodeBlockActions { get; set; }
 
     /// <summary>Gets or sets classes added to the view's root element.</summary>
     [Parameter]
@@ -191,10 +221,13 @@ public sealed partial class ChatView : IAsyncDisposable
             _showsActivity = ShowsActivity;
         }
         var templatesChanged = ApplyTemplates();
-        if (templatesChanged || !ReferenceEquals(Strings, _strings) || !ReferenceEquals(MarkdownOptions, _markdownOptions))
+        if (templatesChanged || !ReferenceEquals(Strings, _strings) || !ReferenceEquals(MarkdownOptions, _markdownOptions)
+            || !ReferenceEquals(CodeBlockActions, _codeBlockActions))
         {
             _strings = Strings;
             _markdownOptions = MarkdownOptions;
+            _codeBlockActions = CodeBlockActions;
+            _replyActions = CodeBlockActions;
             _revision++;
         }
         var shownBefore = _shown;
