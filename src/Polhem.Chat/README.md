@@ -40,6 +40,13 @@ runner.MessageSending += (_, e) =>
 };
 ```
 
+The model receives the context under its label, so its instructions can name it. To show the user a label in their own
+language instead, set `DisplayLabel`; the views show it on the prompt, and the model still receives `Label`:
+
+```csharp
+e.Context.Add(new PromptContext("Document", editor.Text) { DisplayLabel = Resources.DocumentLabel });
+```
+
 The model receives the whole history with every request, so a document sent with each prompt is sent again for every
 earlier prompt. `SupersedesEarlierContext` sends it once: the latest prompt that carries a context it accepts, and every
 prompt after it, send their context in full, and earlier prompts send theirs by its label alone:
@@ -49,7 +56,7 @@ runner.SupersedesEarlierContext = context => context.Label is "Document" or "Sel
 ```
 
 `Conversation.SaveHistory()` and `LoadHistory(...)` take the history as `Microsoft.Extensions.AI` messages, which the
-application stores however it likes; each prompt's context is kept with it.
+application stores however it likes; each prompt's context is kept with it, display label included.
 
 ## Learn more
 

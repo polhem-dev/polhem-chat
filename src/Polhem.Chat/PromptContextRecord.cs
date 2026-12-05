@@ -6,7 +6,7 @@ namespace Polhem.Chat;
 
 /// <summary>
 /// How a <see cref="PromptContext"/> is kept in the history: a <see cref="TextContent"/> in the prompt's message, before
-/// the prompt's text, carrying the label in its additional properties. A plain value survives any serialization of the
+/// the prompt's text, carrying the label, and the display label when there is one, in its additional properties. A plain value survives any serialization of the
 /// history, and a history saved before context existed has none of these contents, so it loads as before.
 /// </summary>
 /// <remarks>
@@ -17,14 +17,21 @@ internal static class PromptContextRecord
 {
     public const string LabelKey = "polhem.chat.contextLabel";
 
+    // Written only for a context that has a display label, so a history without one is stored as before.
+    public const string DisplayLabelKey = "polhem.chat.contextDisplayLabel";
+
     /// <summary>What the model reads in place of a context that a later prompt supersedes.</summary>
     public const string Superseded = "Sent with this earlier prompt and not repeated; a later prompt carries the current text.";
 
-    public static TextContent Create(PromptContext context) =>
-        new(context.Text)
+    public static TextContent Create(PromptContext context)
+    {
+        var properties = new AdditionalPropertiesDictionary { [LabelKey] = context.Label };
+        if (context.DisplayLabel is { } displayLabel)
         {
-            AdditionalProperties = new AdditionalPropertiesDictionary { [LabelKey] = context.Label },
-        };
+            properties[DisplayLabelKey] = displayLabel;
+        }
+        return new TextContent(context.Text) { AdditionalProperties = properties };
+    }
 
     /// <summary>Reads a context written by <see cref="Create"/>.</summary>
     /// <returns><see langword="null"/> for any other content.</returns>
@@ -35,6 +42,9 @@ internal static class PromptContextRecord
         && ReadString(value) is { } label
         && !string.IsNullOrWhiteSpace(label)
             ? new PromptContext(label, text.Text ?? string.Empty)
+            {
+                DisplayLabel = properties.TryGetValue(DisplayLabelKey, out var displayLabel) ? ReadString(displayLabel) : null,
+            }
             : null;
 
     public static bool IsContext(AIContent content) => Read(content) is not null;

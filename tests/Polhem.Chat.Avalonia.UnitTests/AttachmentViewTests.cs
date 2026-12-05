@@ -145,6 +145,20 @@ public class AttachmentViewTests(HeadlessSession session)
         Assert.DoesNotContain(texts, text => text?.Contains("whole document", StringComparison.Ordinal) == true);
     });
 
+    [Fact(DisplayName = "A prompt's context shows its display label in place of its label when it has one")]
+    public Task Prompt_WithDisplayLabel_ShowsTheDisplayLabel() => session.RunAsync(() =>
+    {
+        var conversation = new ChatConversation();
+        conversation.AddUserPrompt(
+            "Shorten it", [], [new PromptContext("Document", "The whole document") { DisplayLabel = "文件: notes\u202Emd" }]);
+        var view = new ChatView { Conversation = conversation };
+        Show(view);
+
+        var texts = Descendants<TextBlock>(EntryView(view, 0)).Select(block => block.Text).ToList();
+        Assert.Contains("文件: notes\\u{202E}md", texts);
+        Assert.DoesNotContain("Document", texts);
+    });
+
     [Fact(DisplayName = "A prompt the runner's sending handler cancels gives its text and attachments back to the box")]
     public Task Submit_Canceled_KeepsAttachments() => session.RunAsync(async () =>
     {
