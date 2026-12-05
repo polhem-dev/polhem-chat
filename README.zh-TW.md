@@ -20,12 +20,12 @@
 
 | 套件 | 用途 |
 |------|------|
-| `Polhem.Chat` | 對話模型：把串流更新轉成對話項目、負責執行每一輪，以及使用者對 view 的操作（`ChatComposer`）。不含 UI |
-| `Polhem.Chat.Avalonia` | Avalonia 的聊天控制項，以 [Polhem.Markdown.Avalonia](https://github.com/polhem-dev/polhem-markdown) 呈現 Markdown |
-| `Polhem.Chat.Blazor` | Blazor 的聊天元件，支援 Interactive Server 與 WebAssembly，以 [Polhem.Markdown.Blazor](https://github.com/polhem-dev/polhem-markdown) 呈現 Markdown；不綁任何元件庫 |
+| [Polhem.Chat](https://www.nuget.org/packages/Polhem.Chat) | 對話模型：把串流更新轉成對話項目、負責執行每一輪，以及使用者對 view 的操作（`ChatComposer`）。不含 UI |
+| [Polhem.Chat.Avalonia](https://www.nuget.org/packages/Polhem.Chat.Avalonia) | Avalonia 的聊天控制項，以 [Polhem.Markdown.Avalonia](https://github.com/polhem-dev/polhem-markdown) 呈現 Markdown |
+| [Polhem.Chat.Blazor](https://www.nuget.org/packages/Polhem.Chat.Blazor) | Blazor 的聊天元件，支援 Interactive Server 與 WebAssembly，以 [Polhem.Markdown.Blazor](https://github.com/polhem-dev/polhem-markdown) 呈現 Markdown；不綁任何元件庫 |
 
-套件發佈在 [nuget.org](https://www.nuget.org/packages?q=Polhem.Chat)，各版變更見 [CHANGELOG](CHANGELOG.zh-TW.md)。
-目前是 0.x：minor 版仍可能變更 API，CHANGELOG 會寫明。
+各版變更見 [CHANGELOG](CHANGELOG.zh-TW.md)。
+套件目前是 0.x：minor 版仍可能變更 API，CHANGELOG 會寫明。
 
 ## 開始使用
 

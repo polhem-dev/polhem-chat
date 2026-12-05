@@ -20,13 +20,12 @@ bring the `IChatClient` you already use.
 
 | Package | For |
 |---------|-----|
-| `Polhem.Chat` | The conversation model: streamed updates turned into conversation entries, a runner for each turn, and what the user does with a view (`ChatComposer`). No UI |
-| `Polhem.Chat.Avalonia` | The chat control for Avalonia, rendering Markdown with [Polhem.Markdown.Avalonia](https://github.com/polhem-dev/polhem-markdown) |
-| `Polhem.Chat.Blazor` | The chat component for Blazor, Interactive Server and WebAssembly, rendering Markdown with [Polhem.Markdown.Blazor](https://github.com/polhem-dev/polhem-markdown); bound to no component library |
+| [Polhem.Chat](https://www.nuget.org/packages/Polhem.Chat) | The conversation model: streamed updates turned into conversation entries, a runner for each turn, and what the user does with a view (`ChatComposer`). No UI |
+| [Polhem.Chat.Avalonia](https://www.nuget.org/packages/Polhem.Chat.Avalonia) | The chat control for Avalonia, rendering Markdown with [Polhem.Markdown.Avalonia](https://github.com/polhem-dev/polhem-markdown) |
+| [Polhem.Chat.Blazor](https://www.nuget.org/packages/Polhem.Chat.Blazor) | The chat component for Blazor, Interactive Server and WebAssembly, rendering Markdown with [Polhem.Markdown.Blazor](https://github.com/polhem-dev/polhem-markdown); bound to no component library |
 
-The packages are published on [nuget.org](https://www.nuget.org/packages?q=Polhem.Chat); the changes of each release
-are in the [CHANGELOG](CHANGELOG.md). They are at 0.x: a minor version may still change the API, and the CHANGELOG says
-when it does.
+The changes of each release are in the [CHANGELOG](CHANGELOG.md). The packages are at 0.x: a minor version may still
+change the API, and the CHANGELOG says when it does.
 
 ## Getting started
 
