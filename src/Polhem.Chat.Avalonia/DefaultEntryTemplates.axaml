@@ -17,7 +17,7 @@
             CornerRadius="12"
             Background="{DynamicResource PolhemChatPromptBackground}">
       <StackPanel Spacing="6">
-        <!-- The context sent with the prompt (PromptContext): its label only, never its text. -->
+        <!-- The context sent with the prompt (PromptContext): its display label or label only, never its text. -->
         <ItemsControl ItemsSource="{Binding Context}"
                       IsVisible="{Binding Context.Count, Converter={x:Static local:EntryConverters.IsPositive}}">
           <ItemsControl.ItemsPanel>
@@ -31,7 +31,7 @@
                 <PathIcon Width="14"
                           Height="14"
                           Data="M4 5h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z" />
-                <TextBlock Text="{Binding Label, Converter={x:Static local:EntryConverters.Visible}}"
+                <TextBlock Text="{Binding Converter={x:Static local:EntryConverters.ContextLabel}}"
                            VerticalAlignment="Center"
                            FontSize="12"
                            MaxWidth="200"

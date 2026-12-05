@@ -304,6 +304,18 @@ public class ChatViewTests : BunitContext
         Assert.DoesNotContain("whole document", view.Find(".pch-prompt").TextContent, StringComparison.Ordinal);
     }
 
+    [Fact(DisplayName = "A prompt's context shows its display label in place of its label when it has one")]
+    public void Context_WithDisplayLabel_ShowsTheDisplayLabel()
+    {
+        var conversation = new ChatConversation();
+        conversation.AddUserPrompt(
+            "Shorten it", [], [new PromptContext("Document", "The whole document") { DisplayLabel = "文件: notes\u202Emd" }]);
+
+        var view = HostDriven(conversation);
+
+        Assert.Equal("文件: notes\\u{202E}md", view.Find(".pch-context .pch-file-name").TextContent);
+    }
+
     [Fact(DisplayName = "The copy button of a finished reply copies its Markdown")]
     public void Copy_CopiesMarkdown()
     {

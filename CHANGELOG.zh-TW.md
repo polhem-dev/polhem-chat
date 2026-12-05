@@ -9,6 +9,7 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 ## [Unreleased]
 
 - 兩個 view 新增 `CodeBlockActions`：應用程式自己在回覆程式碼區塊上的按鈕，例如「插入到游標處」（polhem-dev/polhem-chat#59）。按鈕是 Polhem.Markdown 的 `MarkdownCodeBlockAction`，回覆串流結束後才顯示；Avalonia view 以 `RefreshCodeBlockActions()`、Blazor view 以 `RefreshCodeBlockActionsAsync()` 重新詢問是否顯示。未設定時，複製鈕仍是唯一的按鈕。
+- `PromptContext.DisplayLabel` 設定兩個 view 在提示上顯示的標籤，與送給模型的 `Label` 分開（polhem-dev/polhem-chat#64）。模型的指示可以用固定的標籤指稱內容，使用者則看到自己語言的標籤。`SaveHistory` 與 `LoadHistory` 兩者都保存；未設定的應用程式不受影響。
 
 ## [0.8.0] - 2026-12-02
 

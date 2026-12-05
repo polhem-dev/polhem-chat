@@ -19,6 +19,13 @@ internal static class EntryConverters
     /// <summary>Converts text from the model to text whose hidden characters show as escapes.</summary>
     public static IValueConverter Visible { get; } = new FuncValueConverter<string?, string>(VisibleText.Escape);
 
+    /// <summary>
+    /// Converts a <see cref="PromptContext"/> to the label a view shows: its display label, or its label when it has none,
+    /// with hidden characters as escapes.
+    /// </summary>
+    public static IValueConverter ContextLabel { get; } =
+        new FuncValueConverter<PromptContext?, string>(context => VisibleText.Escape(context?.DisplayLabel ?? context?.Label));
+
     /// <summary>Converts a reply or reasoning to text whose bidirectional controls show as escapes.</summary>
     public static IValueConverter BidiControls { get; } = new FuncValueConverter<string?, string>(VisibleText.EscapeBidiControls);
 

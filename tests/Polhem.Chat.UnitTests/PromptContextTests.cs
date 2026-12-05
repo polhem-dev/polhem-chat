@@ -117,6 +117,67 @@ public class PromptContextTests
             loaded.CreateRequestMessages()[0].Text);
     }
 
+    [Fact(DisplayName = "The model receives a context's label, never its display label")]
+    public async Task Send_WithDisplayLabel_SendsTheLabel()
+    {
+        var client = new ScriptedChatClient(Text("Answer"));
+        var runner = new ChatRunner(client);
+        runner.MessageSending += (_, e) => e.Context.Add(new PromptContext("Document", "# Notes\n") { DisplayLabel = "文件: notes.md" });
+
+        await runner.SendAsync("Shorten it");
+
+        Assert.Equal("<context label=\"Document\">\n# Notes\n</context>\n\nShorten it", client.Requests[0][0].Text);
+        Assert.DoesNotContain("文件", client.Requests[0][0].Text, StringComparison.Ordinal);
+        var context = Assert.Single(runner.Conversation.Entries.OfType<UserPromptEntry>().Single().Context);
+        Assert.Equal("Document", context.Label);
+        Assert.Equal("文件: notes.md", context.DisplayLabel);
+    }
+
+    [Fact(DisplayName = "A saved history keeps a context's label and display label")]
+    public async Task SaveAndLoad_WithDisplayLabel_KeepsBoth()
+    {
+        var client = new ScriptedChatClient(Text("Answer"));
+        var runner = new ChatRunner(client);
+        runner.MessageSending += (_, e) => e.Context.Add(new PromptContext("Reference", "Plan.") { DisplayLabel = "參考: plan.md" });
+        await runner.SendAsync("Compare them");
+
+        var json = JsonSerializer.Serialize(runner.Conversation.SaveHistory(), AIJsonUtilities.DefaultOptions);
+        var loaded = new ChatConversation();
+        loaded.LoadHistory(JsonSerializer.Deserialize<List<ChatMessage>>(json, AIJsonUtilities.DefaultOptions)!);
+
+        var context = Assert.Single(loaded.Entries.OfType<UserPromptEntry>().Single().Context);
+        Assert.Equal("Reference", context.Label);
+        Assert.Equal("參考: plan.md", context.DisplayLabel);
+        Assert.Equal("Plan.", context.Text);
+        Assert.Equal(
+            "<context label=\"Reference\">\nPlan.\n</context>\n\nCompare them",
+            loaded.CreateRequestMessages()[0].Text);
+    }
+
+    [Fact(DisplayName = "A context without a display label is saved as before and loads without one")]
+    public async Task SaveAndLoad_WithoutDisplayLabel_WritesOnlyTheLabel()
+    {
+        var client = new ScriptedChatClient(Text("Answer"));
+        var runner = new ChatRunner(client);
+        runner.MessageSending += (_, e) => e.Context.Add(s_selection);
+        await runner.SendAsync("Shorten it");
+
+        var saved = runner.Conversation.SaveHistory();
+        var properties = saved[0].Contents.First(content => content.AdditionalProperties is not null).AdditionalProperties!;
+        Assert.Equal([PromptContextRecord.LabelKey], properties.Keys);
+
+        var loaded = new ChatConversation();
+        loaded.LoadHistory(saved);
+        Assert.Null(Assert.Single(loaded.Entries.OfType<UserPromptEntry>().Single().Context).DisplayLabel);
+    }
+
+    [Fact(DisplayName = "A blank display label counts as none")]
+    public void DisplayLabel_Blank_IsNull()
+    {
+        Assert.Null(new PromptContext("Selection", "text") { DisplayLabel = " " }.DisplayLabel);
+        Assert.Null(new PromptContext("Selection", "text") { DisplayLabel = "" }.DisplayLabel);
+    }
+
     [Fact(DisplayName = "A history saved before context existed loads as before")]
     public void LoadHistory_SavedWithoutContext_LoadsAsBefore()
     {

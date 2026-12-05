@@ -1,1 +1,3 @@
 #nullable enable
+Polhem.Chat.PromptContext.DisplayLabel.get -> string?
+Polhem.Chat.PromptContext.DisplayLabel.init -> void
