@@ -114,6 +114,21 @@ public sealed partial class ChatView
     /// </summary>
     public Polhem.Markdown.MarkdownOptions ReplyMarkdownOptions => ReplyOptions;
 
+    /// <summary>
+    /// Asks each of <see cref="CodeBlockActions"/> again whether it shows on the code blocks of every reply, for when what
+    /// its <see cref="Polhem.Markdown.MarkdownCodeBlockAction.IsVisible"/> depends on has changed, such as whether an
+    /// editor has the focus.
+    /// </summary>
+    /// <returns>A task that completes when the view has rendered.</returns>
+    public Task RefreshCodeBlockActionsAsync() => InvokeAsync(() =>
+    {
+        // NOTE: A reply's viewer asks the actions again when it receives a list it has not shown, so the replies get a
+        // copy of the same actions.
+        _replyActions = CodeBlockActions is null ? null : [.. CodeBlockActions];
+        _revision++;
+        StateHasChanged();
+    });
+
     /// <summary>Draws every entry again, for templates that read state other than their entry's.</summary>
     /// <remarks>Call it on the component's dispatcher, as any member of a component: <c>InvokeAsync</c> from elsewhere.</remarks>
     public void RedrawEntries()

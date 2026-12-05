@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Microsoft.Extensions.AI;
 using OpenAI;
 using Polhem.Chat;
+using Polhem.Markdown;
 
 namespace ChatGallery;
 
@@ -14,6 +15,8 @@ namespace ChatGallery;
 public sealed partial class RunnerDemo : UserControl
 {
     private const string KeyVariable = "OPENAI_API_KEY";
+    private const string InsertIcon =
+        "M21 3H3a2 2 0 0 0-2 2v4h2V5h18v14H3v-4H1v4a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM11 16l4-4-4-4v3H1v2h10v3z";
 
     private readonly GallerySession _session;
 
@@ -31,6 +34,14 @@ public sealed partial class RunnerDemo : UserControl
 
         // The short way: one line gives the view a runner, which sends, streams and stops.
         Chat.Runner = session.Runner;
+        // A button of the application's own on the code blocks of the replies: it puts the block's code in the prompt box.
+        Chat.CodeBlockActions =
+        [
+            new MarkdownCodeBlockAction("Insert into the prompt", block => Chat.Prompt = block.Code.TrimEnd())
+            {
+                IconPath = InsertIcon,
+            },
+        ];
         Chat.Suggestions = ["Plan three days in Kyoto", "Give me a long reply", "Show me an error", "Delete my old notes", "規劃京都三日遊", "规划京都三日游", "京都の三日間の旅を計画して"];
 
         var providerBox = ProviderBox;

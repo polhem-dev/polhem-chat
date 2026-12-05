@@ -88,6 +88,27 @@ The same options decide which links can be clicked and how relative links resolv
 Bold Chinese or Japanese text can draw regular through the fallback fonts. Set `CjkFontFamily` to the family for the
 language your users read, for example `PingFang TC, Microsoft JhengHei UI, Noto Sans CJK TC` for Traditional Chinese.
 
+## Buttons on code blocks
+
+Set `CodeBlockActions` to put buttons of your own on the code blocks of the replies, before each block's copy button,
+such as "Insert at cursor" in an editor. Each is a `MarkdownCodeBlockAction` of Polhem.Markdown, which receives the
+block's code and its language. `IsVisible` chooses the blocks that show it; call `RefreshCodeBlockActions()` when what
+it depends on changes, such as whether the editor has the focus:
+
+```csharp
+Chat.CodeBlockActions =
+[
+    new MarkdownCodeBlockAction("Insert at cursor", block => editor.InsertAtCaret(block.Code))
+    {
+        IsVisible = _ => editor.IsFocused,
+    },
+];
+editor.GotFocus += (_, _) => Chat.RefreshCodeBlockActions();
+```
+
+A reply shows the buttons once it has stopped streaming, so an action never receives a block the model is still writing.
+They apply to the package's reply template; a template of your own for `AssistantReplyEntry` sets them on its own viewer.
+
 ## Templates, texts and colors
 
 - Each entry type has a default template. Add a `DataTemplate` to the view's `DataTemplates`, or to any ancestor's, to

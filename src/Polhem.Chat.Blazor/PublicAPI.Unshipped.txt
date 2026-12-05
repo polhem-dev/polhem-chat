@@ -1,1 +1,4 @@
 #nullable enable
+Polhem.Chat.Blazor.ChatView.CodeBlockActions.get -> System.Collections.Generic.IReadOnlyList<Polhem.Markdown.MarkdownCodeBlockAction!>?
+Polhem.Chat.Blazor.ChatView.CodeBlockActions.set -> void
+Polhem.Chat.Blazor.ChatView.RefreshCodeBlockActionsAsync() -> System.Threading.Tasks.Task!

@@ -81,7 +81,8 @@ Chat.Runner = new ChatRunner(client);
 [Avalonia 指南](docs/zh-TW/avalonia.md)。
 
 回覆預設不顯示圖片：回覆是模型寫的內容，其中的圖片網址可能把對話裡的資料帶到圖片的伺服器。要顯示圖片，設定
-`MarkdownOptions`。回覆含中文或日文時，設定 `CjkFontFamily`，粗體的中日文字才會以粗體顯示。
+`MarkdownOptions`。回覆含中文或日文時，設定 `CjkFontFamily`，粗體的中日文字才會以粗體顯示。`CodeBlockActions`
+可在回覆的程式碼區塊上加上應用程式自己的按鈕，例如「插入到游標處」。
 
 ## 範例程式
 

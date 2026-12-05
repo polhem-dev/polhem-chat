@@ -1,4 +1,5 @@
 @using Microsoft.AspNetCore.Components.Routing
+@using Polhem.Markdown
 
 @* The chat view with a runner over the scripted client: attachments on, suggestions, the activity toggle bound, and the
    application's own content in the header and under the prompt box. The same component runs on the server and in the
@@ -9,7 +10,8 @@
         <NavLink href="wasm">WebAssembly</NavLink>
     </nav>
     <div class="frame">
-        <ChatView Runner="_runner" AllowsAttachments="true" Suggestions="s_suggestions" @bind-ShowsActivity="_showsActivity">
+        <ChatView Runner="_runner" AllowsAttachments="true" Suggestions="s_suggestions" @bind-ShowsActivity="_showsActivity"
+                  @bind-Prompt="_prompt" CodeBlockActions="_codeBlockActions">
             <HeaderContent>
                 <h1 class="title">Polhem.Chat.Blazor <span class="where">running on @Where</span></h1>
             </HeaderContent>
@@ -24,8 +26,27 @@
     private static readonly string[] s_suggestions =
         ["Plan three days in Kyoto", "Give me a long reply", "Show me an error", "Delete my old notes", "規劃京都三日遊", "规划京都三日游", "京都の三日間の旅を計画して"];
 
+    private const string InsertIcon =
+        "M21 3H3a2 2 0 0 0-2 2v4h2V5h18v14H3v-4H1v4a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM11 16l4-4-4-4v3H1v2h10v3z";
+
     private readonly ChatRunner _runner = CreateRunner();
+    private IReadOnlyList<MarkdownCodeBlockAction> _codeBlockActions = null!;
     private bool _showsActivity;
+    private string? _prompt;
+
+    // A button of the application's own on the code blocks of the replies: it puts the block's code in the prompt box.
+    protected override void OnInitialized() =>
+        _codeBlockActions =
+        [
+            new MarkdownCodeBlockAction("Insert into the prompt", block =>
+            {
+                _prompt = block.Code.TrimEnd();
+                StateHasChanged();
+            })
+            {
+                IconPath = InsertIcon,
+            },
+        ];
 
     // Static while the page prerenders, then Server or WebAssembly.
     private string Where => RendererInfo.Name switch

@@ -39,7 +39,7 @@ on the server.
 ## Learn more
 
 - [Guide](https://github.com/polhem-dev/polhem-chat/blob/main/docs/en/blazor.md): Server or WebAssembly, running your
-  own loop, attachments, images in replies, theme variables, slots and templates, languages.
+  own loop, images in replies, buttons on code blocks, attachments, theme variables, slots and templates, languages.
 - [ChatGallery.Blazor sample](https://github.com/polhem-dev/polhem-chat/tree/main/samples/ChatGallery.Blazor): the same
   component on the server and in the browser, with scripted replies that need no key.
 - [Changelog](https://github.com/polhem-dev/polhem-chat/blob/main/CHANGELOG.md). The package is at 0.x: a minor version

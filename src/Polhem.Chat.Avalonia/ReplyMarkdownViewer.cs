@@ -7,7 +7,8 @@ namespace Polhem.Chat.Avalonia;
 
 /// <summary>
 /// The viewer of the default reply template. It applies <see cref="ChatView.MarkdownOptions"/> of the view it is in,
-/// and options that load no images when that is <see langword="null"/>.
+/// and options that load no images when that is <see langword="null"/>, and the view's
+/// <see cref="ChatView.CodeBlockActions"/> once the reply has stopped streaming.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -47,6 +48,10 @@ internal sealed class ReplyMarkdownViewer : MarkdownViewer
         {
             _view.PropertyChanged += OnViewPropertyChanged;
             ApplyOptions(_view.MarkdownOptions);
+            ApplyActions();
+            // NOTE: What the actions depend on may have changed while the reply was out of the tree, where the view's
+            // refresh does not reach.
+            RefreshCodeBlockActions();
         }
     }
 
@@ -61,7 +66,20 @@ internal sealed class ReplyMarkdownViewer : MarkdownViewer
         // IMPORTANT: The text keeps arriving while the reply is out of the tree, and the viewer renders it there. Without
         // a view to follow, the viewer must not keep options that allow images.
         Options = _noImages;
+        CodeBlockActions = null;
         base.OnDetachedFromVisualTree(e);
+    }
+
+    /// <summary>Whether this viewer shows a reply of <paramref name="view"/>.</summary>
+    internal bool IsShownBy(ChatView view) => ReferenceEquals(_view, view);
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == IsStreamingProperty)
+        {
+            ApplyActions();
+        }
     }
 
     private static MarkdownOptions CreateNoImages()
@@ -77,8 +95,15 @@ internal sealed class ReplyMarkdownViewer : MarkdownViewer
         {
             ApplyOptions(e.GetNewValue<MarkdownOptions?>());
         }
+        else if (e.Property == ChatView.CodeBlockActionsProperty)
+        {
+            ApplyActions();
+        }
     }
 
     // NOTE: Assigning the same instance again does not rebuild, so attaching costs nothing while the view keeps its default.
     private void ApplyOptions(MarkdownOptions? options) => Options = options ?? _noImages;
+
+    // A streaming reply's last block may still be growing, so its actions wait until the reply is complete.
+    private void ApplyActions() => CodeBlockActions = IsStreaming ? null : _view?.CodeBlockActions;
 }

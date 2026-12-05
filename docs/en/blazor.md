@@ -99,6 +99,27 @@ images from them only:
 
 The browser loads these images and follows a redirect anywhere, so list only hosts you control, with no open redirect.
 
+## Buttons on code blocks
+
+Set `CodeBlockActions` to put buttons of your own on the code blocks of the replies, before each block's copy button,
+such as "Insert at cursor" in an editor. Each is a `MarkdownCodeBlockAction` of Polhem.Markdown, which receives the
+block's code and its language. `IsVisible` chooses the blocks that show it; call `RefreshCodeBlockActionsAsync()` when
+what it depends on changes. Keep the list in a field: a new list draws every entry again.
+
+```razor
+<ChatView Runner="runner" CodeBlockActions="codeActions" />
+
+@code {
+    private IReadOnlyList<MarkdownCodeBlockAction> codeActions = null!;
+
+    protected override void OnInitialized() =>
+        codeActions = [new MarkdownCodeBlockAction("Insert at cursor", block => editor.Insert(block.Code))];
+}
+```
+
+A reply shows the buttons once it has stopped streaming, so an action never receives a block the model is still writing.
+They apply to the view's reply template; a `ReplyTemplate` sets them on its own viewer.
+
 ## Attachments on Blazor Server
 
 With `AllowsAttachments`, the user attaches files with the attach button, by dropping them on the view or by pasting a

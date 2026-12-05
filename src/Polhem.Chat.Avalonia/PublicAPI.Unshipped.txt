@@ -1,1 +1,5 @@
 #nullable enable
+Polhem.Chat.Avalonia.ChatView.CodeBlockActions.get -> System.Collections.Generic.IReadOnlyList<Polhem.Markdown.MarkdownCodeBlockAction!>?
+Polhem.Chat.Avalonia.ChatView.CodeBlockActions.set -> void
+Polhem.Chat.Avalonia.ChatView.RefreshCodeBlockActions() -> void
+static readonly Polhem.Chat.Avalonia.ChatView.CodeBlockActionsProperty -> Avalonia.StyledProperty<System.Collections.Generic.IReadOnlyList<Polhem.Markdown.MarkdownCodeBlockAction!>?>!
