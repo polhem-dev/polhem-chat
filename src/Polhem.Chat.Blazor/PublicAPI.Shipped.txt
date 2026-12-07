@@ -20,6 +20,8 @@ Polhem.Chat.Blazor.ChatView.CancelEdit() -> void
 Polhem.Chat.Blazor.ChatView.ChatView() -> void
 Polhem.Chat.Blazor.ChatView.Class.get -> string?
 Polhem.Chat.Blazor.ChatView.Class.set -> void
+Polhem.Chat.Blazor.ChatView.CodeBlockActions.get -> System.Collections.Generic.IReadOnlyList<Polhem.Markdown.MarkdownCodeBlockAction!>?
+Polhem.Chat.Blazor.ChatView.CodeBlockActions.set -> void
 Polhem.Chat.Blazor.ChatView.Commands.get -> System.Collections.Generic.IEnumerable<Polhem.Chat.PromptCommand!>?
 Polhem.Chat.Blazor.ChatView.Commands.set -> void
 Polhem.Chat.Blazor.ChatView.Conversation.get -> Polhem.Chat.ChatConversation?
@@ -56,6 +58,7 @@ Polhem.Chat.Blazor.ChatView.PromptTemplate.set -> void
 Polhem.Chat.Blazor.ChatView.ReasoningTemplate.get -> Microsoft.AspNetCore.Components.RenderFragment<Polhem.Chat.ReasoningEntry!>?
 Polhem.Chat.Blazor.ChatView.ReasoningTemplate.set -> void
 Polhem.Chat.Blazor.ChatView.RedrawEntries() -> void
+Polhem.Chat.Blazor.ChatView.RefreshCodeBlockActionsAsync() -> System.Threading.Tasks.Task!
 Polhem.Chat.Blazor.ChatView.Regenerate() -> void
 Polhem.Chat.Blazor.ChatView.RegenerateRequested.get -> Microsoft.AspNetCore.Components.EventCallback
 Polhem.Chat.Blazor.ChatView.RegenerateRequested.set -> void
