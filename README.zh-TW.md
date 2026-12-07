@@ -84,6 +84,10 @@ Chat.Runner = new ChatRunner(client);
 `MarkdownOptions`。回覆含中文或日文時，設定 `CjkFontFamily`，粗體的中日文字才會以粗體顯示。`CodeBlockActions`
 可在回覆的程式碼區塊上加上應用程式自己的按鈕，例如「插入到游標處」。
 
+附加的檔案會原樣送給模型。模型不讀某種格式時（例如本機模型不讀 PDF），在 client 的管線加上
+`AttachmentConversionChatClient`：每次送出請求時，它會轉換模型不收的附件，例如把文字檔轉成文字。見
+[Polhem.Chat 套件 README](src/Polhem.Chat/README.md#attachments-a-model-does-not-take)（英文）。
+
 ## 範例程式
 
 `samples/ChatGallery` 示範控件的兩種用法：交給執行器，以及由應用程式自己操作對話，並示範一個應用程式自訂的項目型別。
