@@ -18,7 +18,9 @@ namespace Polhem.Chat;
 /// </para>
 /// <para>
 /// A file's content is data from outside, and a model may follow instructions written in it. The package sends it as it
-/// is, as a <see cref="DataContent"/>, and never writes it into the prompt's text.
+/// is, as a <see cref="DataContent"/>, and does not write it into the prompt's text on its own. An application that adds
+/// <see cref="AttachmentConversionChatClient"/> with a converter that returns text, such as
+/// <see cref="ChatTextFileConverter"/>, sends that text in the attachment's place.
 /// </para>
 /// </remarks>
 public class ChatAttachmentLimits

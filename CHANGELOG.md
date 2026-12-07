@@ -9,6 +9,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- `AttachmentConversionChatClient` sends each attachment of a user message as the model takes it: as it is when
+  `ChatAttachmentConversionOptions.Accepts` takes its type, converted by an `IChatAttachmentConverter` otherwise, such
+  as the built-in `ChatTextFileConverter` (text files as text). It converts when a request is sent and keeps the
+  original files in the conversation. `CanAttach` tells which types to allow; an attachment no converter takes fails with
+  `ChatAttachmentNotSupportedException` or is left out. Nothing changes for an application that does not add it.
+
 - Both views take `CodeBlockActions`, buttons of the application's own on the code blocks of the replies, such as "Insert at cursor" (polhem-dev/polhem-chat#59). They are Polhem.Markdown's `MarkdownCodeBlockAction`, show once a reply has stopped streaming, and are asked again whether they show with `RefreshCodeBlockActions()` in the Avalonia view and `RefreshCodeBlockActionsAsync()` in the Blazor view. With none set, the copy button stays the only one.
 - `PromptContext.DisplayLabel` sets the label the views show on the prompt, apart from the `Label` the model receives (polhem-dev/polhem-chat#64). The model's instructions can then name a fixed label while the user sees one in their own language. `SaveHistory` and `LoadHistory` keep both; nothing changes for an application that sets none.
 

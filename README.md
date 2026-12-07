@@ -87,6 +87,11 @@ to the image's server. Set `MarkdownOptions` to allow them. For Chinese or Japan
 that bold CJK text draws bold. `CodeBlockActions` puts buttons of your own, such as "Insert at cursor", on the code
 blocks of the replies.
 
+Attached files reach the model as they are. For a model that does not read a type, such as PDF on a local model, put an
+`AttachmentConversionChatClient` in the client's pipeline: it converts what the model does not take, for example text
+files into text, when each request is sent. See the
+[Polhem.Chat package README](src/Polhem.Chat/README.md#attachments-a-model-does-not-take).
+
 ## Gallery
 
 `samples/ChatGallery` shows the view both ways: with a runner, and with a conversation the application drives itself,

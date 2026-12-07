@@ -58,6 +58,31 @@ runner.SupersedesEarlierContext = context => context.Label is "Document" or "Sel
 `Conversation.SaveHistory()` and `LoadHistory(...)` take the history as `Microsoft.Extensions.AI` messages, which the
 application stores however it likes; each prompt's context is kept with it, display label included.
 
+### Attachments a model does not take
+
+Models differ in the files they read: one takes PDF, another only pictures, a local model perhaps neither.
+`AttachmentConversionChatClient` sends each attachment of a user message as the model takes it: as it is when the model
+takes its type, converted otherwise. The converters can be the same for every model; only `Accepts` differs:
+
+```csharp
+var conversion = new ChatAttachmentConversionOptions
+{
+    Accepts = type => type.StartsWith("image/"),   // what this model reads as it is
+};
+conversion.Converters.Add(new ChatTextFileConverter());   // text files as text
+conversion.Converters.Add(myPdfConverter);                // any IChatAttachmentConverter, such as PDF to Markdown
+
+IChatClient client = chatClient.AsBuilder()
+    .Use(inner => new AttachmentConversionChatClient(inner, conversion))
+    .Build();
+```
+
+It converts when a request is sent, so the conversation keeps the original files, and a model that reads PDF still
+receives the PDF. An attachment no converter takes fails the request with `ChatAttachmentNotSupportedException`, or is
+left out with `UnconvertibleAttachments = UnconvertibleAttachmentHandling.Omit`. `CanAttach(mediaType)` tells which
+types to allow in `ChatAttachmentLimits`. Converted text comes from a file from outside, and a model may follow
+instructions written in it, as it may in the file itself.
+
 ## Learn more
 
 - [Repository](https://github.com/polhem-dev/polhem-chat): getting started, samples and guides for each control.
