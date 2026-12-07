@@ -9,6 +9,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-07
+
+Details: [docs/en/changelogs/0.9.0.md](docs/en/changelogs/0.9.0.md)
+
 - `AttachmentConversionChatClient` sends each attachment of a user message as the model takes it: as it is when
   `ChatAttachmentConversionOptions.Accepts` takes its type, converted by an `IChatAttachmentConverter` otherwise, such
   as the built-in `ChatTextFileConverter` (text files as text). It converts when a request is sent and keeps the
@@ -122,7 +126,8 @@ Details: [docs/en/changelogs/0.1.0.md](docs/en/changelogs/0.1.0.md)
 - The prompt box sends on Enter and ignores the Enter that confirms an input method's composition.
 - English and Traditional Chinese texts, and a theme for Fluent and Semi, light and dark.
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.5.0...v0.6.0
