@@ -8,6 +8,10 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+- `Polhem.Chat.Blazor` 需要 `Microsoft.AspNetCore.Components.Web` 10.0.16 以上，這是第一個修補 ASP.NET Core
+  阻斷服務漏洞 GHSA-rqwp-67g9-2w53 的版本；原本接受 10.0.1。伺服器端應用改由 ASP.NET Core 共享框架提供這些元件，
+  所以要更新到 10.0.16 的 runtime。
+
 ## [0.9.0] - 2026-12-07
 
 明細：[docs/zh-TW/changelogs/0.9.0.md](docs/zh-TW/changelogs/0.9.0.md)
