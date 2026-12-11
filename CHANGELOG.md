@@ -9,9 +9,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- `Polhem.Chat.Blazor` needs `Microsoft.AspNetCore.Components.Web` 10.0.16 or later, the first version without the
-  ASP.NET Core denial of service vulnerability GHSA-rqwp-67g9-2w53; it used to accept 10.0.1. A server app takes these
-  components from the ASP.NET Core shared framework instead, so it needs the 10.0.16 runtime.
+- `Polhem.Chat.Blazor` needs `Microsoft.AspNetCore.Components.Web` 10.0.16 or later; it used to accept 10.0.1. From
+  10.0.16 it no longer brings in a package with the ASP.NET Core denial of service vulnerability GHSA-rqwp-67g9-2w53,
+  which reached the component through `Microsoft.Extensions.Validation`. A server app takes these components from the
+  ASP.NET Core shared framework instead, so it needs the 10.0.16 runtime.
 
 ## [0.9.0] - 2026-12-07
 
