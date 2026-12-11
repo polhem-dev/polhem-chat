@@ -8,6 +8,10 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-11
+
+明細：[docs/zh-TW/changelogs/0.9.1.md](docs/zh-TW/changelogs/0.9.1.md)
+
 - `Polhem.Chat.Blazor` 需要 `Microsoft.AspNetCore.Components.Web` 10.0.16 以上；原本接受 10.0.1。從 10.0.16 起，
   它不再間接帶入有 ASP.NET Core 阻斷服務漏洞 GHSA-rqwp-67g9-2w53 的套件（原本經由 `Microsoft.Extensions.Validation` 帶入）。
   伺服器端應用改由 ASP.NET Core 共享框架提供這些元件，所以要更新到 10.0.16 的 runtime。
@@ -128,7 +132,8 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 - 輸入框按 Enter 送出，輸入法確認組字的 Enter 不會送出。
 - 內建英文與繁體中文字串，主題支援 Fluent 與 Semi 的淺色、深色。
 
-[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/polhem-dev/polhem-chat/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/polhem-dev/polhem-chat/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/polhem-dev/polhem-chat/compare/v0.6.0...v0.7.0
