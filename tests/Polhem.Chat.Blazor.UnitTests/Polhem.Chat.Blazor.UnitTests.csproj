@@ -9,8 +9,9 @@
     </PackageReference>
   </ItemGroup>
 
-  <!-- NOTE: bUnit 2.7.2 is the newest version that takes no newer Blazor than 10.0.0, so the tests run against the lowest
-       Microsoft.AspNetCore.Components.Web the component supports. Later versions raise it to 10.0.10 and beyond. -->
+  <!-- NOTE: bUnit 2.7.2 takes Blazor 10.0.0, and the component's own reference lifts it to 10.0.16, the lowest
+       Microsoft.AspNetCore.Components.Web the component supports, so the tests run against that version. A newer bUnit
+       is fine as long as it does not ask for a Blazor newer than 10.0.16. -->
   <!-- bUnit 2.7.2 takes AngleSharp 1.4.0, which has a known vulnerability (GHSA-pgww-w46g-26qg); 1.5.0 is the first
        version that fixes it. -->
   <ItemGroup>
