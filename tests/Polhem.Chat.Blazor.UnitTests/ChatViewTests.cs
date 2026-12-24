@@ -134,7 +134,7 @@ public class ChatViewTests : BunitContext
     }
 
     [Fact(DisplayName = "A double click on Approve, before the card redraws, approves once and does not fail")]
-    public void Approval_DoubleClick()
+    public async Task Approval_DoubleClick()
     {
         var conversation = new ChatConversation();
         conversation.AddUserPrompt("Clean up");
@@ -144,9 +144,14 @@ public class ChatViewTests : BunitContext
         var approve = view.Find(".pch-approve");
         var reject = view.Find(".pch-reject");
 
-        approve.Click();
-        approve.Click();
-        reject.Click();
+        // NOTE: The card redraws on the dispatcher, 50 ms after the first click, and the buttons found above are gone then.
+        // Holding the dispatcher for all three clicks keeps that redraw after them, however slow the machine is.
+        await view.InvokeAsync(() =>
+        {
+            approve.Click();
+            approve.Click();
+            reject.Click();
+        });
 
         Assert.Equal(ToolCallStatus.Running, conversation.Entries.OfType<ToolCallEntry>().Single().Status);
     }
