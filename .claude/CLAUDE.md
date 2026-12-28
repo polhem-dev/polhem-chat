@@ -30,8 +30,6 @@ Rules that hold across the repository:
   audience is any Avalonia or Blazor developer. The two Markdown viewers pin `Polhem.Markdown` to an exact version, so
   the front ends must take viewer versions that agree on it. `src/Directory.Build.targets` (CHAT9001) and `DependencyGateTests` enforce it. Do not add a
   package reference without asking.
-- **Lowest supported versions**: each package reference names the lowest version the package supports, not the newest,
-  because that version becomes the minimum for every consumer.
 - **Type names**: no public type may share its simple name with a type of `Microsoft.Extensions.AI`, Avalonia, Blazor,
   Microsoft's Blazor AI components or the common .NET UI frameworks (`ChatMessage`, `Control`, `MenuItem`, `Message`…), because applications import those
   namespaces next to ours. `PublicApiGateTests` enforces it.

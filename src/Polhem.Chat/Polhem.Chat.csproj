@@ -8,8 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- The lowest version the package supports, not the newest: it becomes the minimum for every consumer. 10.4.0 is
-         the first version with a stable ToolApprovalRequestContent, which tool approval builds on. -->
+    <!-- 10.4.0 is the first version with a stable ToolApprovalRequestContent, which tool approval builds on. -->
     <PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="10.4.0" />
   </ItemGroup>
 
