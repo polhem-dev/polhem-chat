@@ -48,7 +48,8 @@ Rules that hold across the repository:
 dotnet build Polhem.Chat.slnx --configuration Release
 dotnet test Polhem.Chat.slnx --configuration Release --no-build
 node --test tests/Polhem.Chat.Blazor.ScriptTests/polhem-chat.test.mjs
-./check-md-links.sh
+# Relative links of the documents, with a clone of polhem-dev/.github next to this repository
+../.github/actions/check-md-links/check-md-links.sh
 ```
 
 ## Workflow
