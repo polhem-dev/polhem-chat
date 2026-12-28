@@ -8,6 +8,11 @@ Polhem.Chat 各套件的重要變更，每個版本只列幾項重點。每個�
 
 ## [Unreleased]
 
+- **變更：** 兩個 view 改用 `Polhem.Markdown.Avalonia` 與 `Polhem.Markdown.Blazor` 0.15.0，連帶使用 `Polhem.Markdown`
+  0.15.0，原本是 0.9.0。兩個 viewer 都把 `Polhem.Markdown` 鎖定在 0.15.0，所以自行引用 `Polhem.Markdown` 的應用程式要用
+  0.15.0，自行引用 viewer 套件的則要用 0.15.0 以上。viewer 新增的功能見
+  [Polhem.Markdown 的 CHANGELOG](https://github.com/polhem-dev/polhem-markdown/blob/main/CHANGELOG.zh-TW.md)。
+
 ## [0.9.1] - 2026-12-11
 
 明細：[docs/zh-TW/changelogs/0.9.1.md](docs/zh-TW/changelogs/0.9.1.md)

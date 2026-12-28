@@ -9,6 +9,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- **Change:** both views take `Polhem.Markdown.Avalonia` and `Polhem.Markdown.Blazor` 0.15.0, and with them
+  `Polhem.Markdown` 0.15.0; it was 0.9.0. Both viewers pin `Polhem.Markdown` to exactly 0.15.0, so an application that
+  references it itself uses 0.15.0, and one that references a viewer package itself uses 0.15.0 or later. What the
+  viewers gained is in the [Polhem.Markdown changelog](https://github.com/polhem-dev/polhem-markdown/blob/main/CHANGELOG.md).
+
 ## [0.9.1] - 2026-12-11
 
 Details: [docs/en/changelogs/0.9.1.md](docs/en/changelogs/0.9.1.md)
